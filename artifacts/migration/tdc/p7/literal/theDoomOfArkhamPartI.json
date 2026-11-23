@@ -1,0 +1,85 @@
+{
+  "chapterId": "theDoomOfArkhamPartI",
+  "generatedBy": "scenario-epsilon round-2",
+  "entries": [
+    {
+      "code": "11683",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDoomOfArkhamPartI/11683.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：毁灭阈值 14 由 definition.stage() 读卡表；强制能力在 behavior.doomPlaced。",
+      "evidence": [
+        "P7 theDoomOfArkhamPartI 章节结构：6 张条目、12 地点、1 幕 1 议程、4 结局键",
+        "P7 theDoomOfArkhamPartI 幕 1 背面：≥5 神器 → 结局 1，否则 +1 额外经验 → 结局 2"
+      ]
+    },
+    {
+      "code": "11684",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDoomOfArkhamPartI/11684.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：目标/背面在 behavior.roundEnded 与 behavior.actReveal；行动在 behavior.performAction。",
+      "evidence": [
+        "P7 theDoomOfArkhamPartI 章节结构：6 张条目、12 地点、1 幕 1 议程、4 结局键",
+        "P7 theDoomOfArkhamPartI 幕 1 行动：共同支付线索抽暗牌，控制支援/神器",
+        "P7 theDoomOfArkhamPartI 幕 1 背面：≥5 神器 → 结局 1，否则 +1 额外经验 → 结局 2"
+      ]
+    },
+    {
+      "code": "11685",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDoomOfArkhamPartI/11685.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：数值/特性由 definition.location() 从卡表读取；显现与 [fast] 在 behavior。",
+      "evidence": [
+        "P7 theDoomOfArkhamPartI 章节结构：6 张条目、12 地点、1 幕 1 议程、4 结局键",
+        "P7 theDoomOfArkhamPartI 商店显现：放在抽出的地点旁、生成兰道尔、神器暗堆"
+      ]
+    },
+    {
+      "code": "11686",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDoomOfArkhamPartI/11686.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目 + 修正读点：战斗值/生命按商店下方暗牌数（behavior.enemyStatModifier）；不能移动/无情/反击/每调查员生命取印刷定义。",
+      "evidence": [
+        "P7 theDoomOfArkhamPartI 章节结构：6 张条目、12 地点、1 幕 1 议程、4 结局键",
+        "P7 theDoomOfArkhamPartI 商店显现：放在抽出的地点旁、生成兰道尔、神器暗堆"
+      ]
+    },
+    {
+      "code": "11687",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDoomOfArkhamPartII/11687.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "被动 +1（攻击[[深潜者]]/[[星之眷族]]）走 testValue 修正；反应走 testBegins + api.addTestValue。克苏鲁的狂怒值读章节内容状态 scenarioFlags.cthulhuRage（本卡只在 Doom of Arkham 使用）。",
+      "evidence": [
+        "P7 theDoomOfArkhamPartI 章节结构：6 张条目、12 地点、1 幕 1 议程、4 结局键"
+      ]
+    },
+    {
+      "code": "11688",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDoomOfArkhamPartI/11688.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "被动「星之眷族失去巡逻/猎物、获得猎手、猎物=控制者」走 storyAssetRule.enemyOverride（引擎读点）；[fast] 走受控剧情资产 free 能力：文本空白到本轮结束（blankStoryAssetText）或把一名[[星之眷族]]敌人移动到相连地点一次。印刷「move a Star Spawn enemy one location」按规则术语即「移动到相连地点一次」，实现与印刷一致，无近似。",
+      "evidence": [
+        "P7 theDoomOfArkhamPartI 章节结构：6 张条目、12 地点、1 幕 1 议程、4 结局键",
+        "P7 theDoomOfArkhamPartI 结局：神器划除、黏土恐怖、淹没街区记录"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "implemented": 6,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

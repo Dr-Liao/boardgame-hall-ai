@@ -15,7 +15,31 @@ playwright-report/
 .playwright-cli/
 
 # 测试与验收脚本的输出（截图、P7 报告、AI 回归会话等）
-artifacts/
+# 例外：TDC（沉没之城）发布门禁在 --check 路径上直接读取这些证据（literal 逐卡账本、
+# P8 截图/回归日志、P7 日志、replay 基线），必须入库才能「干净检出可复算」。
+artifacts/*
+games/artifacts/
+!artifacts/migration/
+artifacts/migration/*
+!artifacts/migration/tdc/
+artifacts/migration/tdc/*
+!artifacts/migration/tdc/p7/
+artifacts/migration/tdc/p7/*
+!artifacts/migration/tdc/p7/literal/
+artifacts/migration/tdc/p7/literal/*
+!artifacts/migration/tdc/p7/literal/*.json
+!artifacts/migration/tdc/p7/targeted-parallel-final.log
+!artifacts/migration/tdc/p7/replay-final-verified.log
+!artifacts/migration/tdc/p7/fast-final-verified.log
+!artifacts/migration/tdc/p8/
+artifacts/migration/tdc/p8/*
+!artifacts/migration/tdc/p8/screenshots/
+artifacts/migration/tdc/p8/screenshots/*
+!artifacts/migration/tdc/p8/screenshots/*.png
+!artifacts/migration/tdc/p8/full-before.log
+!artifacts/migration/tdc/p8/regression-*.log
+!artifacts/migration/tdc/replay-before.json
+!artifacts/migration/tdc/replay-before-recovered.json
 
 # 上游参考工程的本地拷贝，仅供查阅，不随本仓库分发
 参考资源/

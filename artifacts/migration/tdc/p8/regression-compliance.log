@@ -1,0 +1,10 @@
+卡条目合规审计通过（无基线外新增违规）
+{
+ "directStateWrite": 112,
+ "singleCardField": 21,
+ "reprintDuplicate": 0,
+ "playConditionGap": 0,
+ "testWrapper": 25,
+ "revelationTestCards": 146,
+ "selfCodeInstanceLookup": 22
+}

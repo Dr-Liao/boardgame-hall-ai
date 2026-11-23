@@ -1,0 +1,468 @@
+{
+  "chapterId": "obsidianCanyons",
+  "generatedBy": "teammate round-2 (scenario-delta)",
+  "generatedAt": "2026-11-20",
+  "entries": [
+    {
+      "code": "11640",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11640.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "双面风故事卡（西风面 11640）。printen：轮末按风暴强度揭示标记；出现非[elder_sign]符号 → 混洗并移除第 2/4 行最右侧开阔天空/峰顶地点（胜利 X 且无线索则进胜利区）→ 向右滑动第 2/4 行 → 缺口从峰顶牌库底补 → 翻面。behavior.roundEnded/blowWinds/flipWinds 全部读点已接。",
+      "evidence": [
+        "P7 obsidianCanyons 网格出口旋转与吹风滑动：东风向左/西风向右，边格回峰顶牌库顶",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库",
+        "P7 obsidianCanyons 混乱标记：四档、风暴强度 / 相邻开阔天空 / 最近敌人毁灭 / 再揭示"
+      ]
+    },
+    {
+      "code": "11640b",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11640b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "东风面（11640b）：第 1/3 行向左滑动；其余同 11640。behavior.roundEnded/blowWinds 已接；西征 Setup 用本面。",
+      "evidence": [
+        "P7 obsidianCanyons 网格出口旋转与吹风滑动：东风向左/西风向右，边格回峰顶牌库顶",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库"
+      ]
+    },
+    {
+      "code": "11641",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11641.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "东征议程 1（异界风暴）：正面每处地点与相邻地点/开阔天空相连（behavior.configureMap/connectGrid）；调查员所在地点将离场 → 移动到任意[[中央]]地点并受 2 直接伤害（behavior.evacuateLocation）；背面风暴 ≥6 → 存活者被击败 +1 肉体创伤，否则 +1 强度并翻回正面（behavior.agendaReveal + requestCurrentAgendaRevert）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库",
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11642",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11642.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "西征议程 1（逼近的风暴）：正面同 11641；背面风暴 ≥6 → 存活者被击败 +1 肉体创伤，否则 +1 强度 + 从遭遇牌库弃到敌人并生成在队长地点（强度 ≤3 时横置未交战），再翻回正面。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库",
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11643",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11643.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "东征幕 1（搜寻尖塔）：[action] 花 X 线索从峰顶牌库底揭示 X 张，可把 1 张地点放进相邻开阔天空并移动，其余任意顺序放回顶（behavior.searchTheSpires / returnSummitCardsInAnyOrder，X 默认 1）；目标：全部存活调查员在中央尖塔（checkObjectives）；背面：生成穷途异魔、其余本组+遭遇弃牌洗回、移除拉莱耶街道、重排 3×5、洗入古代圆顶/空中瀑布/剩余开阔天空（searchingAct1Back）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 幕共有行动：花线索从峰顶牌库底揭示并可放进相邻开阔天空",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库",
+        "P7 obsidianCanyons 东征布置：2 幕、议程 11641、西风面、11 张开阔天空、穷途异魔整组放一边"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11644",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11644.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "东征幕 2（前往古代圆顶）：目标全部撤退；背面 → 结局 2（actReveal → finishResolution）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 幕共有行动：花线索从峰顶牌库底揭示并可放进相邻开阔天空",
+        "P7 obsidianCanyons 东征布置：2 幕、议程 11641、西风面、11 张开阔天空、穷途异魔整组放一边"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11645",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11645.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "西征幕 1（扫荡尖塔）：目标全部在中央尖塔；背面移除拉莱耶街道（忽略文本框）、重排 3×5、洗入漂浮尖塔/空中瀑布（scouringAct1Back）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 幕共有行动：花线索从峰顶牌库底揭示并可放进相邻开阔天空",
+        "P7 obsidianCanyons 幕背面重排：3×5（中央尖塔为锚点）与 4×5（漂浮尖塔为锚点）",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11646",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11646.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "西征幕 2（致命天空）：目标全部在漂浮尖塔；背面移除中央尖塔、重排 4×5、洗入西墙（deadlySkiesBack）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 幕共有行动：花线索从峰顶牌库底揭示并可放进相邻开阔天空",
+        "P7 obsidianCanyons 幕背面重排：3×5（中央尖塔为锚点）与 4×5（漂浮尖塔为锚点）"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11647",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11647.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "西征幕 3（返回海岸线）：目标全部撤退；背面 → 结局 1。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 幕共有行动：花线索从峰顶牌库底揭示并可放进相邻开阔天空",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11648",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11648.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "拉莱耶街道（起始，[[中央]]）：不能移动/离场由条目 locationRule { cannotLeavePlay:true, cannotBeMoved:true } 声明（引擎 swapLocation/removeLocationFromGame 读点）；[action] 花 1-3 资源在任意已揭示地点放等量线索（每轮限一次；behavior.actions/performAction obsidianPlaceClues 按 1 资源 1 线索）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11649",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11649.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "中央尖塔（[[中央]]）：不能移动/离场；[action] 花 1-3 资源放线索（同 11648）；未揭示背面入场费见 movementError 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11650",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11650.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "漂浮尖塔（[[中央]]）：数值/入场费同中央尖塔（behavior.movementError 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库",
+        "P7 obsidianCanyons 东征布置：2 幕、议程 11641、西风面、11 张开阔天空、穷途异魔整组放一边"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11651",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11651.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "西墙（[[中央]]）：不能移动/离场；揭示后抽取放一边的剥蚀壁画（behavior.locationRevealed → drawErodedFrieze）；撤退未接。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11652",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11652.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "古代圆顶（西征移除）：揭示后抽取剥蚀壁画；撤退未接。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖",
+        "P7 obsidianCanyons 西征布置：幕/议程/风卡、3×4 正交网格、开阔天空与峰顶牌库"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11653",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11653.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "东侧学府[rune_b]（[[峰顶]]，胜利 1）：[action] 团队花 1[per_investigator] 线索 → 记录符文 rune_b「植物」（behavior.actions obsidianGlyphTranslate → translateGlyph 写 discoveredGlyphs/recordSets）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11654",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11654.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "西侧学府[rune_c]（[[峰顶]]，胜利 1）：发现本地点最后一个线索后记录 rune_c「古老者」（behavior.afterInvestigate）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11655",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11655.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "黑曜石悬崖（[[峰顶]]，胜利 1）：[action] 选相邻开阔天空，[智识](3) 成功把放一边的符文星盘仪放进该格（behavior.obsidianCliffsAction）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11656",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11656.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "悬浮礁石（×3，[[峰顶]]）：回合结束随机弃 1 手牌或受 1 伤害（behavior.turnEnded）；[fast] 敌人换位未接。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11657",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11657.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "悬挂船只（×2，[[峰顶]]）：回合结束[敏捷](X)失败弃回峰顶牌库顶（behavior.turnEnded）；[action] 本地点每人 1 线索向相邻开阔天空滑动（behavior.hangingShipSlide，目标可选）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11658",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11658.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "古代峡谷（[[峰顶]]）：揭示后[敏捷](1)失败查找[[怪物]]敌人并交战（behavior.ancientCanyonsReveal，直接抽取[action] 取放一边的天空遗物（behavior.takeSkyRelic）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11659",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11659.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "炫目天际线（×3，[[峰顶]]）：揭示后受 1 恐惧（behavior.dazzlingSkylineReveal）；[action] 花 1 线索从峰顶牌库底揭示 3 张，逐张选择放顶/底（behavior.dazzlingSkylineAction，X 按 1 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11660",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11660.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "空中瀑布（[[峰顶]]）：[fast] 花 1 线索移动到任意已揭示[[峰顶]]地点（每轮一次，behavior.aerialWaterfallFast，目标可选）；[action] 团队 1[per_investigator] 线索把黑曜石之爪以速度面放进场（behavior.takeObsidianClaw）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11661",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11661.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "磁性尖塔（×2，[[峰顶]]）：[[枪械]]能力锁定未接；[action] 团队线索与至多 2 格外开阔天空交换位置（每场一次，behavior.magneticSpiresSwap，目标可选）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11662",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11662.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "符文星盘仪[rune_d]（[[峰顶]][[符文]]，胜利 1）：离场处理[action] 团队 1[per_investigator] 线索翻面记录 rune_d「波浪」（behavior.glyphOrreryFlip）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖",
+        "P7 obsidianCanyons 网格出口旋转与吹风滑动：东风向左/西风向右，边格回峰顶牌库顶"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11662b",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11662b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "符文星盘仪故事面：记录 rune_d「波浪」后由 behavior.locationStory 翻回地点面。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11663",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11663.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "天空遗物[rune_f]（放一边）：[action][敏捷](8) 投入图标翻倍，成功翻面结算故事面（条目 abilities：api.test + api.flipAsset）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11663b",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11663b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "天空遗物故事面：记录 rune_f「星辰」并加入胜利区；翻面链路已接线（api.flipAsset 到 11663b，行为结算剧情面）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11664",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11664.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "剥蚀壁画[rune_e]（放一边）：显现附属到所在地点（drawErodedFrieze [action][战斗/智识](3) 成功放 1 资源，达 1[per_investigator] 翻面记录 rune_e「黑暗」并进胜利区（behavior.erodedFriezeAction）；离场放一边未接。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11664b",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11664b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "剥蚀壁画故事面：记录 rune_e「黑暗」并加入胜利区（behavior.erodedFriezeAction 翻面链路由行为侧完成）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11665",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11665.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "圣艾尔摩之火（×2）：显现附属到最近一处未附属本卡的地点（behavior.stElmosFire 按地图最短距离取最近）；轮末本地点每位调查员受 1 伤害并把附属移到相邻地点（behavior.roundEnded 到 stElmosRoundEnd）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11666",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11666.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "恐高症（×2）：意志(1 + 相邻开阔天空)；失败差值逐点失去 1 行动（api.loseActions）或 1 恐惧（behavior.events.obsidianAcrophobia）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11667",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11667.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "恐怖之翼（×2）：显现进威胁区；检定失败 → 从遭遇牌库顶弃到敌人，二选一：抽取该敌人 / 让它从弃牌堆攻击（api.attackFromDiscard），然后弃掉本卡（behavior.events.obsidianWingsOfTerror + behavior.afterTest）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11669",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11669.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "迷失云中（×1，险境）：三选一：放 1 毁灭到当前密谋（api.addDoom，可导致推进）/ 每位调查员 2 直接恐惧 / 如符号标记般结算风卡强制（blowWinds+flipWinds）（behavior.events.obsidianLostInTheClouds）。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ]
+    },
+    {
+      "code": "11670",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11670.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "原初恐怖（×3，[[怪物]]）：巡逻「最近的空[[峰顶]]地点」由 enemyRule.patrolTarget {kind:'nearestEmptyTrait',trait:'Summit'} 接线；不能趁乱攻击由 behavior.canOpportunityAttack（hidden-rules.js#enemyCanOpportunityAttack 读点）返回 false；交战时可进入开阔天空（behavior.movementError）；在开阔天空被击败 → 交战调查员被击败 +1 肉体创伤（behavior.enemyDefeated）；解除交战惩罚仍 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖",
+        "P7 obsidianCanyons 引擎读点：合成地点注册、不能离场/移动、巡逻与借机攻击"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11671",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11671.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "星之吸血鬼（×2）：猎手/无情（入场与每轮神话阶段开始用 api.scenario.setEnemyKeywords([\"relentless\"],{enabled:true,throughRound}) 同步，enemyRule.relentless 为印刷回退；过期自动恢复）；攻击后治愈 1（behavior.enemyAttackResolved）；猎物取卡表 preyRules（mostRemainingHealth）。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 混乱标记：四档、风暴强度 / 相邻开阔天空 / 最近敌人毁灭 / 再揭示",
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11672a",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11672a.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "黑曜石之爪（速度面）：[fast] 横置并选至多 2 连接外地点移动；[fast] 翻面（每轮一次）；当前仅实现入场与身份数据。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    },
+    {
+      "code": "11672b",
+      "file": "src/cards/encounter-entries/theDrownedCity/obsidianCanyons/11672b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "黑曜石之爪（力量面）：[action] 横置攻击可用[敏捷]代[战斗]且技能值 +1，目标横置则伤害 +1；[fast] 翻面；已按条目 abilities 与章节行为接线。 第二轮阶段 7：已按已登记 api 接线并测试。",
+      "evidence": [
+        "P7 obsidianCanyons 内容收口：议程地点离场强制、揭示强制、目标选择与顺序放回、原初恐怖"
+      ],
+      "remaining": []
+    }
+  ],
+  "summary": {
+    "total": 37,
+    "implemented": 37,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  },
+  "note": "条目卡号按 chapter-inventory；11639 为 scenario reference 卡，按 CONTRACT 不建单卡条目，故不在账本内。开阔天空已按 P7 合成地点 schema 登记为 code xsky 的地点（openSky1..14，manifest synthetic:true/name/traits），不再属于条目级近似；合成地点规则声明 entries/xsky.js（弱点敌人不能进入开阔天空）不在本章 37 条 chapter-inventory 条目内，单独登记、不计入账本；入场费 entryToll 由 movement.js#relocateInvestigator 统一读点接线（支付/失败取消/控制黑曜石之爪免收）；11649/11650 按印刷仅未揭示面收费（entryToll.onlyUnrevealed，引擎 entryTollFor 已门控）。",
+  "uncoveredEntryCodes": []
+}

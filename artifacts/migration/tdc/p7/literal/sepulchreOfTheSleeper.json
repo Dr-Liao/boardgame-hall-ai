@@ -1,0 +1,119 @@
+{
+  "chapterId": "sepulchreOfTheSleeper",
+  "generatedBy": "teammate round-2 (scenario-delta)",
+  "generatedAt": "2026-11-20",
+  "entries": [
+    {
+      "code": "11674",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11674.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "议程 1 城市之下：非剧情支援卡将要放毁灭 → 改为 +1 扰动（behavior.canPlaceDoomOn）；扰动 ≥6（1-2 人 8）立刻推进（behavior.maybeAdvanceBeneathTheCity）；推进时按 doomKeptOnAgendaAdvance:\"storyAssets\" 与 behavior.agendaAdvancing/restoreArtifactDoom 保留神器上的毁灭；背面生成克苏鲁（behavior.agendaReveal）。目标「为最终对决准备神器」为叙事目标。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 扰动：毁灭改为扰动，达阈值立刻推进并生成克苏鲁",
+        "P7 sepulchreOfTheSleeper 城市之下推进：神器毁灭保留、其他卡清空"
+      ]
+    },
+    {
+      "code": "11674b",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11674b.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "克苏鲁：猎手/庞大/无情（生成与每轮神话阶段开始用 api.scenario.setEnemyKeywords([\"relentless\"],{enabled:true,throughRound}) 同步，enemyRule.relentless 为印刷回退）；生成于梦者安息地（behavior.spawnCthulhu）；被躲避后二选一：重整他 / 所在地点每位调查员 1 直接伤害（behavior.afterEvade）；被神器削弱：本轮关闭无情（setEnemyKeywords enabled:false）+ -1 战斗/-1 躲避（behavior.enemyStatModifier）。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 克苏鲁：神器削弱 -1 战斗/-1 躲避，败退附加结算与结局",
+        "P7 sepulchreOfTheSleeper 内容收口：梦者安息地失败扰动、克苏鲁躲避强制、壁龛毁灭走引擎入口"
+      ]
+    },
+    {
+      "code": "11675",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11675.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "议程 2 克苏鲁苏醒：本密谋被放毁灭 → 每位调查员 1 直接恐惧（behavior.doomPlaced）；[fast] 从你控制的神器移除 1 毁灭 → 克苏鲁本轮失去无情且 -1 战斗/-1 躲避（behavior.weakenCthulhu）；目标击败克苏鲁 → 结局 1（behavior.checkObjectives/enemyDefeated）；背面「你无法逃避的毁灭」→ 存活者发疯、战役失败（behavior.agendaReveal）。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 扰动：毁灭改为扰动，达阈值立刻推进并生成克苏鲁",
+        "P7 sepulchreOfTheSleeper 结局：resolution1 写记录并直接结束战役（+10 经验/2 精神创伤），无结局失败"
+      ]
+    },
+    {
+      "code": "11676",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11676.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "梦者安息地（起始，[[拉莱耶]][[巢穴]]，每调查员 5 线索）：本地点检定失败 → +1 扰动（behavior.afterTest）。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 内容收口：梦者安息地失败扰动、克苏鲁躲避强制、壁龛毁灭走引擎入口"
+      ]
+    },
+    {
+      "code": "11677",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11677.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "刻印壁龛（野心的故事）：[action][意志](5) 成功在「黑曜石之爪」上放 1 毁灭（引擎 placeDoomOnCard），可团队 1[per_investigator] 线索再放 1；克苏鲁进入时每位调查员随机弃 1 手牌（behavior.actions/performAction/enemyMoved）。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 刻印壁龛：检定成功在对应神器上放 1 毁灭（团队线索追加 1）",
+        "P7 sepulchreOfTheSleeper 内容收口：梦者安息地失败扰动、克苏鲁躲避强制、壁龛毁灭走引擎入口"
+      ]
+    },
+    {
+      "code": "11678",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11678.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "刻印壁龛（坚韧的故事）：[action][战斗](5) → 屏障节点 1 毁灭（+团队线索追加 1）；克苏鲁进入时每位调查员 1 直接伤害。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 刻印壁龛：检定成功在对应神器上放 1 毁灭（团队线索追加 1）"
+      ]
+    },
+    {
+      "code": "11679",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11679.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "刻印壁龛（无限的故事）：[action][智识](5) → 潮汐碑匾 1 毁灭（+追加 1）；克苏鲁进入时每位调查员 1 直接恐惧。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 刻印壁龛：检定成功在对应神器上放 1 毁灭（团队线索追加 1）"
+      ]
+    },
+    {
+      "code": "11680",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11680.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "刻印壁龛（反抗的故事）：[action][敏捷](5) → 骇人面具 1 毁灭（+追加 1）；克苏鲁进入时每位调查员失去 2 资源。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 刻印壁龛：检定成功在对应神器上放 1 毁灭（团队线索追加 1）"
+      ]
+    },
+    {
+      "code": "11681",
+      "file": "src/cards/encounter-entries/theDrownedCity/sepulchreOfTheSleeper/11681.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "刻印壁龛（航程的故事）：[action] 团队 1[per_investigator] 线索 → 伊克雷希特碎片 1 毁灭（无检定）；克苏鲁进入时每位调查员把牌库顶 1 张移出游戏。",
+      "evidence": [
+        "P7 sepulchreOfTheSleeper 刻印壁龛：检定成功在对应神器上放 1 毁灭（团队线索追加 1）"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "implemented": 9,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  },
+  "note": "条目卡号按 chapter-inventory；11673 为 scenario reference 卡，按 CONTRACT 不建单卡条目，故不在账本内。",
+  "uncoveredEntryCodes": []
+}

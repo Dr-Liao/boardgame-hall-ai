@@ -1,0 +1,330 @@
+{
+  "chapterId": "theGrandVault",
+  "generatedBy": "scenario-gamma round-2 (2026-11-20)",
+  "entries": [
+    {
+      "code": "11588",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11588.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 议程背面：议程 1 生成穷途异魔，议程 3 全体被击败",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11589",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11589.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 混乱标记：四档取值（含淹没加成/已激活数量）与 [cultist]/[elder_thing] 追加效果"
+      ]
+    },
+    {
+      "code": "11590",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11590.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 议程背面：议程 1 生成穷途异魔，议程 3 全体被击败",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11591",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11591.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 幕 1：轮末且控制潮汐碑匾时推进；幕 2 全员撤退推进并进入结局",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11592",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11592.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 幕 1：轮末且控制潮汐碑匾时推进；幕 2 全员撤退推进并进入结局",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11593",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11593.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 布置：11 处地点入场，7 张秘库房间随机填充剩余槽位，底部一排部分淹没",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11594",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11594.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 移动平台：共同花费线索后与相邻[[秘库]]交换网格位置并重算连接",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11595",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11595.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：地点数值取卡表；不能进入/被击败强制/解封/幕间读点均在 behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 激活账本：激活/失活经 scenarioFlags 记录，秘库核心在全部秘库激活后解封",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 未揭示封锁与内殿强制：不能进入核心/封印腔室；穷途异魔在核心被击败记录并移出「仍在你身后」",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11596",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11596.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "「淹没等级不能降低」= locationRule.floodBounds.min 1（引擎水位写入钳制）+ locationRule.cannotDecreaseFlood（behavior.decreaseFloodLevel 拒绝）；揭示后强制提高由 behavior.locationRevealed。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11596 隐蔽蓄水池：淹没等级不能降低（floodBounds.min + cannotDecreaseFlood 双层约束）",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 布置：11 处地点入场，7 张秘库房间随机填充剩余槽位，底部一排部分淹没",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11598",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11598.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 符文：翻译 3 个符文揭示封印腔室；地点符文走地点胜利、秘库翻面剧情卡进胜利区",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11599",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11599.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 符文：翻译 3 个符文揭示封印腔室；地点符文走地点胜利、秘库翻面剧情卡进胜利区",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11600",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11600.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11601",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11601.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11602",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11602.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11603",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11603.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11604",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11604.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：地点数值取卡表；进入限制、解封与碑匾交付均在 behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 碑匾：碑匾腔室最后一个线索后发现并交付潮汐碑匾",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 未揭示封锁与内殿强制：不能进入核心/封印腔室；穷途异魔在核心被击败记录并移出「仍在你身后」",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11605",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11605.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "生成落点（behavior.spawnLocation）与敌军阶段强制（behavior.enemyPhaseStart）已接线；「不能进入未淹没地点」由 enemyRule.enterOnlyFlooded 声明（进入/生成/猎人移动共用 enemyCanEnterLocation）。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11605 不能进入未淹没地点：enemyRule.enterOnlyFlooded（进入/生成/猎人移动共用读点）",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 生成落点：11605 最近的淹没地点、11606 与猎物交战",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11605 敌军阶段：攻击连接地点[战斗]最低调查员，否则移动到最近移动平台的淹没地点",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11606",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11606.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "生成落点与「生成 - 与猎物交战」在 behavior.spawnLocation / enemySpawned；猎手移动「视为与每处已激活地点相连」由 behavior.enemyConnections 钩子按敌人卡号声明。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11606 猎手连接：behavior.enemyConnections 返回全部已激活地点",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 生成落点：11605 最近的淹没地点、11606 与猎物交战",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11607",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11607.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "检定与三项选择在 behavior.events.grandVaultDeadlyMechanisms；失败改选两项按「当前为第二幕」判定（英文卡面 act 2）。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11607 致命机械：失败按当前幕选择（第一幕选 1 项，第二幕改选 2 项）",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 议程背面：议程 1 生成穷途异魔，议程 3 全体被击败"
+      ]
+    },
+    {
+      "code": "11608",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11608.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "附属于地点在 behavior.events.grandVaultAncientVault；[action] 翻译行动与「弃支援凑齐印刷资源费用 ≥ 隐藏值」的费用在 behavior.actions/performAction 实现。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11608/11609/11610 翻译费用：弃支援/受伤害恐惧/弃手牌按印刷支付后翻面并加入胜利区",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 符文：翻译 3 个符文揭示封印腔室；地点符文走地点胜利、秘库翻面剧情卡进胜利区",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11608b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11608b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 符文：翻译 3 个符文揭示封印腔室；地点符文走地点胜利、秘库翻面剧情卡进胜利区",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11609",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11609.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "附属于地点在 behavior.events.grandVaultAncientVault；[action] 翻译行动与「合计 X 伤害/恐惧」的费用在 behavior.actions/performAction 实现。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11608/11609/11610 翻译费用：弃支援/受伤害恐惧/弃手牌按印刷支付后翻面并加入胜利区",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11609b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11609b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11610",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11610.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "附属于地点在 behavior.events.grandVaultAncientVault；[action] 翻译行动与「选择弃 X 张手牌」的费用在 behavior.actions/performAction 实现。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 11608/11609/11610 翻译费用：弃支援/受伤害恐惧/弃手牌按印刷支付后翻面并加入胜利区",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11610b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11610b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11611",
+      "file": "src/cards/encounter-entries/theDrownedCity/theGrandVault/11611.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "受控剧情资产：[reaction] 走 floodChanged 反应窗口（淹没提高→移动到连接地点）；[fast] 为 kind:free + cost.exhaust，经 controlledAbilityCards 进入合法动作，水位操作走 api.mechanics.water。",
+      "evidence": [
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 受控剧情资产 11611 [fast]：legalMoves 出现横置能力并真实结算淹没操作",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 受控剧情资产 11611 [reaction]：所在地点淹没等级提高时移动到一处连接地点",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 碑匾：碑匾腔室最后一个线索后发现并交付潮汐碑匾",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault 结局：R'lyeh 地图、Tidal Tablet、Good Money 下一章起始资源",
+        "tests/tdc-scenario-theGrandVault.test.mjs::P7 theGrandVault literal 覆盖：26 张条目的印刷关键子句断言"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 26,
+    "implemented": 26,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

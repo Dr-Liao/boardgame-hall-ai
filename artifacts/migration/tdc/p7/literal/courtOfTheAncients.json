@@ -1,0 +1,354 @@
+{
+  "chapterId": "courtOfTheAncients",
+  "generatedBy": "scenario-gamma round-2 (2026-11-20)",
+  "entries": [
+    {
+      "code": "11613",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11613.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 议程背面：淹没档案塔降低淹没并洗回预兆/符文；不稳地基全体被击败",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11614",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11614.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 议程背面：淹没档案塔降低淹没并洗回预兆/符文；不稳地基全体被击败",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11615",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11615.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 不稳地基：大升降机移动后其上调查员敏捷(2)检定，失败 1 伤害",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 议程背面：淹没档案塔降低淹没并洗回预兆/符文；不稳地基全体被击败",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11616",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11616.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 大升降机翻面：最后一个线索 → 已激活面（保留标记）→ 立刻推进幕 1",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11617",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11617.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 幕 2 撤离：全员撤退推进并按路线进入结局 1/2",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11618",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11618.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 幕 2 撤离：全员撤退推进并按路线进入结局 1/2",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11619",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11619.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 向西布置：大升降机第 1 层、东侧前厅开场、崩塌档案库 5 张按环位入场"
+      ]
+    },
+    {
+      "code": "11620",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11620.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 向西布置：大升降机第 1 层、东侧前厅开场、崩塌档案库 5 张按环位入场"
+      ]
+    },
+    {
+      "code": "11621",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11621.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：地点数值取卡表；两条印刷强制/反应在 behavior.enemyAttackResolved / enemyDefeated。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 敌军阶段钩子：11637 移动到猎物、11635 对相邻地点直接恐惧、11621 战后弃手牌",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11622",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11622.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 大升降机翻面：最后一个线索 → 已激活面（保留标记）→ 立刻推进幕 1",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11622b",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11622b.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/正文取卡表，规则读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 大升降机翻面：最后一个线索 → 已激活面（保留标记）→ 立刻推进幕 1",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 已激活面调查：改为不发现线索、滑动升降机一次（可花线索再滑一次）",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11623",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11623.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "进入限制（behavior.moveError，胜利区符文 <3）与额外进入费用 4[per_investigator] 线索（locationRule.entryCost）均已接线；破封行动在 behavior.actions/performAction。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11623 进入费用：同地点组线索不足拒绝，支付 4×人数后进入",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 符文：击败守护者译符文、胜利区符文驱动 [skull]、祭坛进入限制与破封取碎片",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11624",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11624.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "弃顶反应已接线（abilities: encounterCardsDiscardedFromTop，kind reaction，cost.discardHand + api.discardEncounterTop(2)）；[[通道]]移动在 behavior.movePassagewayAction。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11624 [reaction] 弃顶：弃 1 手牌后额外弃 2 张（encounterCardsDiscardedFromTop 窗口）",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 地点行动收口：[[通道]]移动与搜索遭遇弃牌堆[[符文]]卡",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11625",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11625.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "弃顶反应已接线：encounterCardsDiscardedFromTop → cost.horror 1（触发前支付）+ api.discardEncounterTop(3)。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11625 费用口径：直接恐惧作为反应费用在额外弃牌前结算",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11625 [reaction] 弃顶：受到 1 点直接恐惧并额外弃 3 张",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11626",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11626.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：地点数值取卡表；隐藏值修正、揭示生成观察者、[[通道]]移动均在 behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 地点隐藏值修正：梦之档案库按胜利区符文 -1、历史档案库按附属符文 +1",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 地点行动收口：[[通道]]移动与搜索遭遇弃牌堆[[符文]]卡",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11627",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11627.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "弃顶强制已接线（abilities: encounterCardsDiscardedFromTop，kind forced，最近重整非[[精英]]敌人解除交战并移动到本地点；移动用 skipAutoEngage 避免重新交战）。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11627 强制弃顶：最近的重整非精英敌人解除交战并移动到高空栈道",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11628",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11628.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "[fast] 的 X 次行动由条目 free 能力的 resolve 用 api.loseActions 真实支付（X 由玩家选择、不超过剩余行动）；隐藏值修正与[[通道]]移动在 behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11628 [fast]：花 X 次行动搜索弃牌堆符文（X=1/2 扣行动、抽取数量正确）",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 地点行动收口：[[通道]]移动与搜索遭遇弃牌堆[[符文]]卡",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11629",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11629.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "[action][action] 搜索弃牌堆符文在 behavior.searchDiscardGlyphAction；调查阶段结束洗回附属[[符文]]诡计由条目 forced（investigationPhaseEnds 窗口）结算。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11629 强制：调查阶段结束时把附属[[符文]]诡计混洗入遭遇牌库",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 地点行动收口：[[通道]]移动与搜索遭遇弃牌堆[[符文]]卡",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11630",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11630.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "击败发现符文在 behavior.enemyDefeated；「已翻译 ≥10 符文时获得无情」由 behavior.syncKeeperKeywords 经 setEnemyKeywords(relentless) 动态同步（enemySpawned / phaseBegan / victoryChanged / translateGlyph）。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11630/11631 动态关键词：<10 不加、≥10 加、跌破后移除并随 phaseBegan/enemySpawned/victoryChanged 同步",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 符文：击败守护者译符文、胜利区符文驱动 [skull]、祭坛进入限制与破封取碎片",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 混乱标记：四档取值（cultist 偷渡者 / tablet 淹没再揭示 / elder_thing 战斗）",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11631",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11631.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "击败发现符文在 behavior.enemyDefeated；「已翻译 ≥10 符文时获得警戒和反击」由 behavior.syncKeeperKeywords 经 setEnemyKeywords(alert/retaliate) 动态同步（enemySpawned / phaseBegan / victoryChanged / translateGlyph）。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11630/11631 动态关键词：<10 不加、≥10 加、跌破后移除并随 phaseBegan/enemySpawned/victoryChanged 同步",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 符文：击败守护者译符文、胜利区符文驱动 [skull]、祭坛进入限制与破封取碎片",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11632",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11632.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：抽牌来源分支在 behavior.events.courtGlyphTreachery（弃牌堆→附属；否则弃掉+涌动）；翻译检定做成地点行动。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 遭遇抽牌来源：弃牌堆抽取 → 附属到所在地点",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 事件：符文诡计附属到地点、宇宙预兆失败结算",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11633",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11633.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：抽牌来源分支在 behavior.events.courtGlyphTreachery（弃牌堆→附属；否则弃掉+涌动）；翻译检定做成地点行动。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 遭遇抽牌来源：弃牌堆抽取 → 附属到所在地点",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11634",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11634.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：抽牌来源分支在 behavior.events.courtGlyphTreachery（弃牌堆→附属；否则弃掉+涌动）；翻译检定做成地点行动。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 遭遇抽牌来源：牌库顶抽取 → 弃掉并获得涌动",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11635",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11635.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "+生命与敌军阶段结束直接恐惧在 behavior.enemyStatModifier / enemyPhaseEnd；「不能移动」由 enemyRule.immobile 声明（immobile 标为可被 setEnemyKeywords 动态改写的关键词）。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11635 不能移动：enemyRule.immobile 拦下移动，setEnemyKeywords 关闭后恢复移动",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 敌军阶段钩子：11637 移动到猎物、11635 对相邻地点直接恐惧、11621 战后弃手牌",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11636",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11636.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值取卡表，行为读点在 definition/behavior。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 事件：符文诡计附属到地点、宇宙预兆失败结算",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11637",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11637.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "数据型条目：印刷数值/关键词取卡表；生成落点与敌军阶段移动到猎物均在 behavior（spawnLocation / enemyPhaseStart）。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 生成落点：11637 最高层且没有调查员处",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 敌军阶段钩子：11637 移动到猎物、11635 对相邻地点直接恐惧、11621 战后弃手牌",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    },
+    {
+      "code": "11638",
+      "file": "src/cards/encounter-entries/theDrownedCity/courtOfTheAncients/11638.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "「每轮忽略首次[[星之眷族]]/[[深潜者]]攻击」= storyAssetRule.ignoreFirstAttack（enemyAttack 每轮询问，ignoredAttackRound 记账）；[reaction]（敌人进入地点→横置该敌人）走 enemySpawn 反应窗口 + api.exhaustEnemy。",
+      "evidence": [
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11638 被动：每轮首次[[星之眷族]]攻击可忽略（ignoredAttackRound 记账）",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 11638 [reaction]：星之眷族敌人进入地点时横置碎片并横置该敌人",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients Good Money 标记读点：下一章维护阶段禁止获得资源（campaign-rules helper 判定，越章后 stale 无害）",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients 结局：R'lyeh 地图 + Shard of Y'ch'lecht 记录；幕 1 弃牌数量",
+        "tests/tdc-scenario-courtOfTheAncients.test.mjs::P7 courtOfTheAncients literal 覆盖：27 张条目的印刷关键子句断言"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 27,
+    "implemented": 27,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

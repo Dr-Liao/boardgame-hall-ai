@@ -1,0 +1,227 @@
+{
+  "chapterId": "oneLastJob",
+  "generatedBy": "scenario-alpha teammate round-2",
+  "entries": [
+    {
+      "code": "11501",
+      "file": "content/campaigns/theDrownedCity/scenarios/oneLastJob/definition.js",
+      "kind": "scenarioReference",
+      "implemented": true,
+      "approximation": false,
+      "note": "提示卡：简单/普通 vs 困难/专家混乱标记（skull/tablet/elder_thing；cultist 不在战役袋）、Setup 步骤、结局页与记录（露比赌局、外星语言符文 A）。",
+      "evidence": [
+        "P7 oneLastJob 章节结构：17 张条目、8 地点、3 幕、2 议程、development manifest",
+        "P7 oneLastJob 混乱标记：四档符号（cultist 不在战役袋）与追加效果"
+      ]
+    },
+    {
+      "code": "11502",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11502.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "阿卡姆夜生活：[[阿卡姆]]地点最后一个线索被发现后弃遭遇顶 3 张，把其中[[罪犯]]敌人生成在最近空地点。条目 abilities trigger clueDiscovered + context.lastClue + 地点 traits 判定；弃牌走 api.discardEncounterTop，最近地点走 api.mechanics.map.nearest，生成走 api.spawnEnemyAt。",
+      "evidence": [
+        "P7 oneLastJob 议程反应（条目 abilities）：lastClue + Arkham 地点才触发，非最后线索/非 Arkham 不触发",
+        "P7 oneLastJob 议程反应（条目 abilities）：弃遭遇顶 3 张并把罪犯敌人生成到最近空地点"
+      ]
+    },
+    {
+      "code": "11503",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11503.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "漫漫长夜：与 11502 同句模板（条目 abilities trigger clueDiscovered + context.lastClue + Arkham 地点判定）；背面「好奇害死猫」在 behavior.agendaReveal。",
+      "evidence": [
+        "P7 oneLastJob 议程反应（条目 abilities）：lastClue + Arkham 地点才触发，非最后线索/非 Arkham 不触发",
+        "P7 oneLastJob 议程反应（条目 abilities）：弃遭遇顶 3 张并把罪犯敌人生成到最近空地点"
+      ]
+    },
+    {
+      "code": "11504",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11504.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "幕 1（Hibb 线）：线索阈值 2+1[per_investigator]；[fast] 花费 X 线索谈判，弃掉剩余生命 X 的已交战罪犯敌人并在幕上放 1 线索；轮末达标推进；背面放 Hibb’s Roadhouse、生成萨迪、补齐幕 2/3。",
+      "evidence": [
+        "P7 oneLastJob 幕 1 目标 / 背面：线索放上幕、酒馆入场、头目生成、幕牌库补齐",
+        "P7 oneLastJob 布置：6 地点入场、起始蒂林哈斯特密所、两间酒馆等待幕 1 背面"
+      ]
+    },
+    {
+      "code": "11505",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11505.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "幕 1（La Bella Luna 线）：与 11504 同文；背面放 La Bella Luna、生成内奥米、补齐幕 2/3。",
+      "evidence": [
+        "P7 oneLastJob 幕 1 目标 / 背面：线索放上幕、酒馆入场、头目生成、幕牌库补齐",
+        "P7 oneLastJob 布置：6 地点入场、起始蒂林哈斯特密所、两间酒馆等待幕 1 背面"
+      ]
+    },
+    {
+      "code": "11506",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11506.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "谢尔顿帮（幕 2）：头目谈判参数/目标由 flags 读取；背面「生成对手帮派 + 对手头目受 2 伤害 + 领队选择至多 2 个线索移到同地点非精英敌人 + 有线索罪犯敌人获得冷漠 + 有线索敌人解除交战」由 behavior.act2Back（api.damageEnemy/choose/takeEnemyClues/moveClueToEnemy）与 behavior.syncCriminalAloof（api.setEnemyKeywords）实现。",
+      "evidence": [
+        "P7 oneLastJob 幕 2/幕 3：头目伤害推进、对手帮派找上门、精英在胜利区进入结局 1",
+        "P7 oneLastJob 11506/11507 幕 2 背面：转移至多 2 个线索到非精英敌人 + 有线索罪犯敌人冷漠同步",
+        "P7 oneLastJob 11506/11507 冷漠同步：phaseBegan/enemySpawned 按线索有无续期"
+      ]
+    },
+    {
+      "code": "11507",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11507.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "欧巴尼恩帮（幕 2）：与 11506 同构（头目内奥米）；背面线索转移与有线索罪犯敌人冷漠由 behavior.act2Back + behavior.syncCriminalAloof 实现。",
+      "evidence": [
+        "P7 oneLastJob 幕 2/幕 3：头目伤害推进、对手帮派找上门、精英在胜利区进入结局 1",
+        "P7 oneLastJob 11506/11507 幕 2 背面：转移至多 2 个线索到非精英敌人 + 有线索罪犯敌人冷漠同步",
+        "P7 oneLastJob 11506/11507 冷漠同步：phaseBegan/enemySpawned 按线索有无续期"
+      ]
+    },
+    {
+      "code": "11508",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11508.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "面对后果（幕 3）：有线索罪犯敌人冷漠由 behavior.syncCriminalAloof（api.setEnemyKeywords）同步；[action] 谈判由 behavior.actions/performAction 的 oneLastJobGangWarsParley 实现（api.choose 选来源/目标敌人 + takeEnemyClues/loseClues 移除线索 + api.damageEnemy 结算互伤）；轮末胜区精英推进已接。",
+      "evidence": [
+        "P7 oneLastJob 11508 面对后果：谈判移除线索让该敌人把伤害值造成给同地点另一敌人",
+        "P7 oneLastJob 幕 2/幕 3：头目伤害推进、对手帮派找上门、精英在胜利区进入结局 1"
+      ]
+    },
+    {
+      "code": "11509",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11509.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "起始地点（shroud 3、每调查员 1 线索）；与右侧 Miskatonic University 双向相连；[action] 团队共付 1[per_investigator] 线索记录「发现外星语言」（每场一次）。",
+      "evidence": [
+        "P7 oneLastJob 地点行动：外星语言（蒂林哈斯特密所）与幕 1 谈判",
+        "P7 oneLastJob manifest 通过 schema 校验，地点连接对称且布局边真实"
+      ]
+    },
+    {
+      "code": "11510",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11510.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "萨迪·谢尔顿：+1 生命/调查员、每点伤害 +1 战斗（最多+3，behavior.enemyStatModifier）；反击与不能移动由 definition 解析为 retaliate/immobile（引擎既有读点）。",
+      "evidence": [
+        "P7 oneLastJob 单卡条目：17 张注册、code 唯一、数据条目 flags 与读点",
+        "P7 oneLastJob 幕 2/幕 3：头目伤害推进、对手帮派找上门、精英在胜利区进入结局 1"
+      ]
+    },
+    {
+      "code": "11511",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11511.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "内奥米·欧巴尼恩：+1 生命/调查员（behavior.enemyStatModifier）；警戒/不能移动由 definition 解析为 alert/immobile；每轮首次被成功躲避后重整、同地点任一调查员可受 1 伤害取消（behavior.afterEvade，actions-extra.js 既有读点）。",
+      "evidence": [
+        "P7 oneLastJob 第二轮接线：11511 首次被躲避后重整，同地点调查员可受 1 伤害取消",
+        "P7 oneLastJob 单卡条目：17 张注册、code 唯一、数据条目 flags 与读点"
+      ]
+    },
+    {
+      "code": "11512",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11512.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "帮派士兵（×3）：无规则文本，战斗2/躲避2/生命2/伤害1，特性 Humanoid/Criminal/Syndicate。",
+      "evidence": [
+        "P7 oneLastJob 混乱标记：四档符号（cultist 不在战役袋）与追加效果",
+        "P7 oneLastJob 议程反应（条目 abilities）：弃遭遇顶 3 张并把罪犯敌人生成到最近空地点"
+      ]
+    },
+    {
+      "code": "11513",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11513.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "帮派执行者：猎手/猎物=线索最多者（definition 解析）；每轮首次同地点调查员攻击另一名罪犯敌人后重整并攻击（behavior.enemyAttackedSuccessfully，引擎 combat.js 读点）。",
+      "evidence": [
+        "P7 oneLastJob 第二轮接线：11513 执行者每轮强制、11514 线人生成与发现线索代价、头目 immobile/retaliate/alert",
+        "P7 oneLastJob 议程背面：议程 1 生成执行者并洗回弃牌；议程 2 全员击败 + 无结局"
+      ]
+    },
+    {
+      "code": "11514",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11514.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "帮派线人：冷漠由 definition 解析；生成走 behavior.spawnLocation（api.mechanics.map.nearest，无原语时 behavior 内本地 BFS 仍取最近）；发现线索后 behavior.cluesGained：api.choose 花 3 资源或放 1 毁灭。",
+      "evidence": [
+        "P7 oneLastJob 11514 帮派线人生成：无图距离原语时本地 BFS 仍取最近的有线索[[阿卡姆]]地点",
+        "P7 oneLastJob 第二轮接线：11513 执行者每轮强制、11514 线人生成与发现线索代价、头目 immobile/retaliate/alert"
+      ]
+    },
+    {
+      "code": "11515",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11515.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "卷入交火：显现入威胁区（api.threat）；所在地点[[罪犯]]敌人受伤时强制检定智力/敏捷(3)（api.choose 选技能 + api.test），失败经 api.setEnemyDamageTaken 回写伤害 -1、api.directDamage 受 1 直接伤害、api.removeThreat 弃卡。引擎 enemyDamaged 强窗口在伤害写入后、击败判定前派发，因此减伤可阻止击败。",
+      "evidence": [
+        "P7 oneLastJob 11515 卷入交火：失败减 1 伤害 + 1 直接伤害 + 弃卡；成功不减"
+      ]
+    },
+    {
+      "code": "11516",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11516.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "谈判破裂：显现附属到最近[[罪犯]]敌人（api.attachToEnemy + api.mechanics.map.nearest，每敌限 1）；无目标返回 { placed:false, gainSurge:true } 走引擎涌动；谈判后附属敌人攻击该调查员（behavior.afterParley，dispatch.js 既有钩子）；[action] 意志(3) 成功弃卡（treacheryRule.attachmentAbilities + api.scenario.detachEncounterAttachment）。",
+      "evidence": [
+        "P7 oneLastJob 11516 谈判破裂：附属最近罪犯敌人 / 无目标涌动 / 谈判后攻击 / 意志行动弃卡"
+      ]
+    },
+    {
+      "code": "11504b",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11504b.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "Hibb’s Roadhouse：东镇与其相连；显现入场、生成萨迪·谢尔顿、把幕 2a/3a 加入幕牌库并推进至幕 2a；胜利 1。",
+      "evidence": [
+        "P7 oneLastJob 幕 1 目标 / 背面：线索放上幕、酒馆入场、头目生成、幕牌库补齐"
+      ]
+    },
+    {
+      "code": "11505b",
+      "file": "src/cards/encounter-entries/theDrownedCity/oneLastJob/11505b.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "La Bella Luna：商业区与其相连；显现入场、生成内奥米·欧巴尼恩、把幕 2a/3a 加入幕牌库并推进至幕 2a；胜利 1。",
+      "evidence": [
+        "P7 oneLastJob 幕 1 目标 / 背面：线索放上幕、酒馆入场、头目生成、幕牌库补齐"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "implemented": 18,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

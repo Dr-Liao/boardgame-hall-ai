@@ -1,0 +1,250 @@
+{
+  "chapterId": "theDrownedQuarter",
+  "generatedBy": "teammate round-2 (scenario-beta)",
+  "generatedAt": "2026-11-20",
+  "entries": [
+    {
+      "code": "11537",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11537.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：阈值为卡表 doom=7；正面「挣扎呼吸空气」由 scenario.mechanics.water.air 执行；背面（双面议程的另一面 = 11537b 海底利维坦）在 behavior.agendaReveal 生成敌人。",
+      "evidence": [
+        "P7 theDrownedQuarter 议程背面：沉没遗迹生成海底利维坦（生命 4+3/人），崩塌圆顶击败全队"
+      ]
+    },
+    {
+      "code": "11537b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11537b.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：巨大、巡逻（未淹没或部分淹没地点）、生成于屏障核心、+3/人生命；敌军阶段开始若重整提高所在地点淹没。行为在 behavior.agendaReveal（议程 1 背面在屏障核心生成）与 behavior.seafloorLeviathanHealth / phaseBegan。",
+      "evidence": [
+        "P7 theDrownedQuarter 议程背面：沉没遗迹生成海底利维坦（生命 4+3/人），崩塌圆顶击败全队"
+      ]
+    },
+    {
+      "code": "11538",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11538.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：阈值为卡表 doom=7；正面空气规则同 11537；背面在 behavior.agendaReveal：每位存活调查员 1 点肉体创伤并被击败、进入无结局。",
+      "evidence": [
+        "P7 theDrownedQuarter 议程背面：沉没遗迹生成海底利维坦（生命 4+3/人），崩塌圆顶击败全队"
+      ]
+    },
+    {
+      "code": "11539",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11539.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "行为在 behavior：actions（[fast] 团队 1/人线索降低所在地点淹没）、checkObjectives（轮末且每位未击败调查员都在已激活的屏障核心时推进）、actReveal（背面按控制屏障节点分流结局 1/2）。「相邻即相连」由 behavior.setupLocations 的 map.place 正交邻接建立。",
+      "evidence": [
+        "P7 theDrownedQuarter 幕 1 目标与背面：全队轮末在已激活核心 → 有节点结局 1 / 无节点结局 2",
+        "P7 theDrownedQuarter 行动：幕 1 [fast] 降淹没、核心改道放线索、已激活核心取屏障节点"
+      ]
+    },
+    {
+      "code": "11540",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11540.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：未激活面（shroud 4 / 1 线索每人）。规则在 behavior：syncBarrierCore 按「已揭示且未淹没的[[海底]]地点 ≥6 / ≤5」翻面；actions「dqBarrierCoreDivert」降低核心淹没、提高一处相邻地点淹没并在其上放 3/人线索（团队每轮一次）。",
+      "evidence": [
+        "P7 theDrownedQuarter 屏障核心：≥6 处已揭示且未淹没海床 → 已激活；≤5 → 翻回",
+        "P7 theDrownedQuarter 行动：幕 1 [fast] 降淹没、核心改道放线索、已激活核心取屏障节点"
+      ]
+    },
+    {
+      "code": "11540b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11540b.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：已激活面（shroud 4 / 0 线索）。规则同 11540；已激活时 actions「dqTakeBarrierNode」团队支付 2/人线索把放一边的屏障节点（11552）放入场由玩家控制。",
+      "evidence": [
+        "P7 theDrownedQuarter 屏障核心：≥6 处已揭示且未淹没海床 → 已激活；≤5 → 翻回"
+      ]
+    },
+    {
+      "code": "11541",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11541.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点 ×3，双面：背面 = 海床）。已接线：X 帷幕（X = 已揭示[[海底]]地点数的一半向下取整）由 behavior.locationShroudModifier（引擎既有读点 actions.js/moves.js/scenario-runtime.js）供给、卡面 shroud 占位改为 0；进入海床提高本地点与一处相邻地点淹没由 behavior.locationRevealed；[reaction]「你在深渊沟壑成功攻击或躲避一名敌人后：降低其淹没等级（每场游戏团队限一次）」由 behavior.enemyAttackedSuccessfully / behavior.enemyEvadedSuccessfully（引擎既有 combat.js 成功攻击/躲避钩子）接线（scenarioFlags 记账）。全部子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 随机海床：两组二选一各移出 1 张，8 张洗牌进环位（未揭示）",
+        "P7 theDrownedQuarter 海床漫入：进入海床时提高本地点与一处相邻地点淹没，每地点一次",
+        "P7 theDrownedQuarter 深渊沟壑：帷幕 X = 已揭示[[海底]]地点数的一半（向下取整）",
+        "P7 theDrownedQuarter 11541 深渊沟壑：成功攻击或躲避后降低本地点淹没（每场团队一次）"
+      ]
+    },
+    {
+      "code": "11542",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11542.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点，双面：背面 = 海床）。已接线：进入海床提高本地点与一处相邻地点的淹没（behavior.locationRevealed）；强制「你在淹没卫城结束回合后：提高其淹没等级，或受到 1 点恐惧」走 behavior.turnEnded（引擎既有 turnEnded 读点）；[action]「提高自身淹没等级：选择任意地点并降低其淹没等级」走 behavior.actions/performAction（每场游戏团队限两次，scenarioFlags 记账）。全部子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 海床地点 11542–11545：回合结束强制（提高淹没或受恐惧/伤害）",
+        "P7 theDrownedQuarter 海床地点 11542–11545 行动：提高自身淹没并降低目标淹没（团队 2 次 / 每轮 1 次 + 付费）"
+      ]
+    },
+    {
+      "code": "11543",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11543.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点，双面：背面 = 海床）。已接线：进入海床提高本地点与一处相邻地点的淹没（behavior.locationRevealed）；强制「你在淹没卫城（崩塌遗迹）结束回合后：提高一处相邻地点的淹没等级，或受到 1 点伤害」走 behavior.turnEnded；[action]「提高自身淹没等级：选择任意地点并降低其淹没等级」走 behavior.actions/performAction（每场游戏团队限两次，scenarioFlags 记账）。全部子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 海床地点 11542–11545：回合结束强制（提高淹没或受恐惧/伤害）",
+        "P7 theDrownedQuarter 海床地点 11542–11545 行动：提高自身淹没并降低目标淹没（团队 2 次 / 每轮 1 次 + 付费）"
+      ]
+    },
+    {
+      "code": "11544",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11544.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点，双面：背面 = 海床）。已接线：进入海床提高本地点与一处相邻地点的淹没（behavior.locationRevealed）；强制「你在残破遗迹结束回合后：提高其淹没等级」走 behavior.turnEnded；[action]「位于本地的调查员共同花费 5 个资源：降低本地点或一处相邻地点的淹没等级」走 behavior.actions/performAction（每轮团队限一次，scenarioFlags 记账）。全部子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 海床地点 11542–11545：回合结束强制（提高淹没或受恐惧/伤害）",
+        "P7 theDrownedQuarter 海床地点 11542–11545 行动：提高自身淹没并降低目标淹没（团队 2 次 / 每轮 1 次 + 付费）"
+      ]
+    },
+    {
+      "code": "11545",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11545.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点，双面：背面 = 海床）。已接线：进入海床提高本地点与一处相邻地点的淹没（behavior.locationRevealed）；强制「你在残破遗迹（崩毁建筑）结束回合后：提高其淹没等级」走 behavior.turnEnded；[action]「位于本地的调查员共同弃掉手牌中合计 1[per_investigator] 张卡牌：降低本地点或一处相邻地点的淹没等级」走 behavior.actions/performAction（每轮团队限一次，scenarioFlags 记账）。全部子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 海床地点 11542–11545：回合结束强制（提高淹没或受恐惧/伤害）",
+        "P7 theDrownedQuarter 海床地点 11542–11545 行动：提高自身淹没并降低目标淹没（团队 2 次 / 每轮 1 次 + 付费）"
+      ]
+    },
+    {
+      "code": "11546",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11546.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点，双面：背面 = 海床；victory 1）。已接线：进入海床提高本地点与一处相邻地点的淹没（behavior.locationRevealed）；[action][action]「抽取 2 张卡牌并获得 2 个资源，将放一边的水下寄生虫生成在本地点」走 behavior.actions（动作点 2）/performAction + api.drawCards/gainResources/spawnEngaged（每场游戏团队限一次，scenarioFlags 记账）。全部子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 11546 雕像花园 / 11548 古代展廊：抽牌与资源 / 放一边遗物入场"
+      ]
+    },
+    {
+      "code": "11547",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11547.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点，双面：背面 = 海床；victory 1）。已接线：进入海床提高本地点与一处相邻地点的淹没（behavior.locationRevealed）；强制「被揭示后从遭遇牌库顶弃到一名敌人，将其生成在本地点」在 behavior.locationRevealed（api.discardEncounterTop + api.takeEncounterCard + api.spawnEngaged）；[reaction]「你在此地发现 1 个或更多线索后：放一边的水下寄生虫生成在本地点」在 behavior.cluesGained（引擎既有 cluesGained 读点）。全部子句已接线（反应按强制自动结算，无询问）。",
+      "evidence": [
+        "P7 theDrownedQuarter 11547 觅食地：揭示后弃到敌人生成 + 发现线索生成放一边寄生虫"
+      ]
+    },
+    {
+      "code": "11548",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11548.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（[[海底]]地点，双面：背面 = 海床；victory 1）。已接线：进入海床提高本地点与一处相邻地点的淹没（behavior.locationRevealed）；[action]「选择并弃掉你手牌中的 2 张卡牌：将放一边的黑曜石遗物放置入场，由你控制」走 behavior.actions/performAction + api.discardChosen/giveAsset + api.takeFromSetAside（每场游戏团队限一次，scenarioFlags 记账）。全部子句已接线（「选择弃掉」由 api.discardChosen 提供选择）。",
+      "evidence": [
+        "P7 theDrownedQuarter 11546 雕像花园 / 11548 古代展廊：抽牌与资源 / 放一边遗物入场"
+      ]
+    },
+    {
+      "code": "11549",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11549.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：冷漠、反击；攻击后 / 将要离场时翻面结算故事（11549b）。行为在 behavior：enemyAttackResolved（攻击后 → 翻面移动到一处连接地点并横置）、enemyDefeated（被击败 → 符文 X + 胜利区）、enemyLeftPlay（非击败离场：discarded/setAside/removed → 翻面结算故事面：符文 X + 胜利区；与既有 enemyDiscarded 择一消费，本章只实现 enemyLeftPlay）。P7 第三轮原语 `scenarioBehavior.enemyWouldBeSetAside`：放一边路径下，enemyLeftPlay('setAside') 完成翻面/符文/胜利区后返回 true，引擎因此在压入 setAsideEnemies 之前跳过默认入列——故事面与「放一边」不再并存。全部子句已接线（discard / removed / setAside 三条引擎路径均有测试）。",
+      "evidence": [
+        "P7 theDrownedQuarter enemyWouldBeSetAside：11549 放一边路径翻面进胜利区且不进入放一边区",
+        "P7 theDrownedQuarter enemyLeftPlay：水下寄生虫非击败离场（弃牌 / 移出游戏）翻面结算故事面",
+        "P7 theDrownedQuarter 水下寄生虫：攻击后翻面移动到连接地点；被击败 → 符文 X + 胜利区"
+      ]
+    },
+    {
+      "code": "11549b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11549b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（双面卡的故事面）。攻击后翻面 → 移动到连接地点（尽可能无调查员）；离场翻面 → 记录符文 [X]（发现「总和」）并把本卡加入胜利区。行为在 behavior.flipUnderseaParasite（触发点：enemyAttackResolved / enemyDefeated / enemyLeftPlay）。",
+      "evidence": [
+        "P7 theDrownedQuarter enemyWouldBeSetAside：11549 放一边路径翻面进胜利区且不进入放一边区",
+        "P7 theDrownedQuarter enemyLeftPlay：水下寄生虫非击败离场（弃牌 / 移出游戏）翻面结算故事面",
+        "P7 theDrownedQuarter 水下寄生虫：攻击后翻面移动到连接地点；被击败 → 符文 X + 胜利区"
+      ]
+    },
+    {
+      "code": "11550",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11550.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：将要离场时从游戏移除；[action] 检定智力(8)，投入本次检定的每张卡牌技能图标翻倍；成功则翻面并结算其文本（符文 [Y]「知识」+ 加入胜利区）。已接线：[action] 走 controlledAsset:true 的能力声明（legalMoves + executeDescriptor + api.test）；图标翻倍走章节 behavior.commitIconMultiplier（引擎既有投入读点，仅本次检定来源为 11550 时 ×2）；成功后的离场/符文/胜利区与「离场移出游戏」走章节 behavior.assetLeftPlay（引擎 assetLeftPlay 既有读点）；文物移交走 transferOnControllerDefeat。引擎限制（仅视觉面）：applyPhysicalFace 拒绝 asset→story 跨类型翻面，因此不改变实例面，而以「故事卡 11550b 加入胜利区」等价实现同一规则结果（离场 + 符文 Y + 胜利区）；已登记 engine-needs §7 为可选 P8 视觉读点。",
+      "evidence": [
+        "P7 theDrownedQuarter 11550 受控剧情资产：合法动作 + 真实智力(8) 结算 + 图标翻倍 + 离场故事面",
+        "P7 theDrownedQuarter 黑曜石遗物与屏障节点：符文 Y、资产不可离场与回合自愈"
+      ]
+    },
+    {
+      "code": "11550b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11550b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（故事面）：记录符文 [Y]（发现「知识」）并把本卡加入胜利区。行为在 behavior.flipObsidianRelic。",
+      "evidence": [
+        "P7 theDrownedQuarter 11550 受控剧情资产：合法动作 + 真实智力(8) 结算 + 图标翻倍 + 离场故事面",
+        "P7 theDrownedQuarter 黑曜石遗物与屏障节点：符文 Y、资产不可离场与回合自愈"
+      ]
+    },
+    {
+      "code": "11551",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11551.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：冷漠、巡逻（最近的未淹没或部分淹没地点）；敌军阶段开始时若重整：提高所在地点淹没，不能则放 1 毁灭。已接线：巡逻目标由 enemyRule.patrolTarget = { kind:'flood', below:2 } 声明（引擎既有 turn.js#巡逻读点：最近的未完全淹没地点）；敌军阶段开始强制在 behavior.phaseBegan（按卡号 11551）。全部子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 敌军阶段强制：水母/利维坦重整时提高所在地点淹没，不能则放毁灭"
+      ]
+    },
+    {
+      "code": "11552",
+      "file": "src/cards/encounter-entries/theDrownedCity/theDrownedQuarter/11552.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：不能被击败或离场；[reaction] 你的回合开始时治愈 1 点伤害；符文 q/x/g/k/s 集齐时 +2 生命。引擎读点：条目 cannotLeavePlay（资产不可离场）+ behavior.turnBegins（每回合治愈 1 点伤害）。+2 生命：本资产受引擎固定卡面生命（1）且不能被击败/离场，+2 生命没有可观测数值差异；数据以 flags.glyphLine / flags.glyphHealthBonus 声明，供指南与后续原语读取。全部可观测子句已接线。",
+      "evidence": [
+        "P7 theDrownedQuarter 黑曜石遗物与屏障节点：符文 Y、资产不可离场与回合自愈",
+        "P7 theDrownedQuarter 行动：幕 1 [fast] 降淹没、核心改道放线索、已激活核心取屏障节点"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "implemented": 20,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

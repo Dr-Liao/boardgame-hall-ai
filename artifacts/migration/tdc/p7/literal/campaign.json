@@ -1,0 +1,728 @@
+{
+  "chapterId": "campaign",
+  "campaignId": "theDrownedCity",
+  "generatedBy": "campaign-core teammate round-2 (TDC P7 continuation)",
+  "basis": [
+    "Campaigns/TheDrownedCity.hs（nextStep / InterludeStep 1–4 / Sepulchre DoStep 2–3 / Finale / EpilogueStep）",
+    "artifact/migration/tdc/p7/CONTRACT.md §4/§6",
+    "artifacts/migration/tdc/p7/PRIMITIVES.md（已落地/落地中原语状态）"
+  ],
+  "entries": [
+    {
+      "id": "prologue",
+      "node": "prologue",
+      "kind": "prologue",
+      "file": "content/campaigns/theDrownedCity/prologue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 CampaignStep PrologueStep：题词（intro）+ 附加规则 3 条（floodTokens/artifacts/alienGlyphs）+ 新关键词 + 序言；campaignStart 幂等初始化四档混乱袋、R’lyeh 地图 7 条目（StartCampaign 的 recordSetInsert RlyehMap）、字形/淹没街区容器。",
+      "evidence": [
+        "序幕 handler：初始化四档混乱袋与 R’lyeh 地图 7 条目（幂等）",
+        "flow 通过战役图注册期校验，且 10 个 scenario 节点/终点结构可达",
+        "战役清单：10 章、四档混乱袋、unlock 闭包、status development、handler id"
+      ]
+    },
+    {
+      "id": "oneLastJob",
+      "node": "oneLastJob",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口：interludeOne。",
+      "evidence": [
+        "拒绝邀约 → 战役以失败结束（campaignLost）",
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷"
+      ]
+    },
+    {
+      "id": "sepulchreOfTheSleeper",
+      "node": "sepulchreOfTheSleeper",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 仅在 sepulchreDecision 选择 layItToRest 时可玩；出口：sepulchreAftermath。",
+      "evidence": [
+        "Sepulchre 三结局：knowBetter（进度+1、记录梦魇）/ layItToRest 胜利 / layItToRest 失败",
+        "Sepulchre 门槛纯函数：第一门 ≥1 文物 + ≥10 字形；第二门 5 文物 + 26 字形 + 内殿解封"
+      ]
+    },
+    {
+      "id": "theDoomOfArkhamPartI",
+      "node": "theDoomOfArkhamPartI",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口固定为 theDoomOfArkhamPartII（参考各结局都 endOfScenarioThen PartII）。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "theDoomOfArkhamPartII",
+      "node": "theDoomOfArkhamPartII",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层声明流程出口（→ doomAftermath）并在**进入本关时**补算 Part I 无结局的弱点：若 scenarioResults 中 Part I 结局为 noResolution，则每位 active 调查员从 basicWeaknessPool 随机搜一张带 Injury 或 Madness 特性的基础弱点加入牌组（同批不重复；参考 Part I 的 searchCollectionForRandomBasicWeakness；Part I behavior 把该补入留给战役层）。",
+      "evidence": [
+        "Doom I 无结局：进入 Part II 时每人随机搜一张 Injury/Madness 基础弱点",
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "theWesternWall",
+      "node": "theWesternWall",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口：expeditionPrep（路线环）。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙",
+        "TheWesternWall 结局 3 / Apiary 结局 4 的跳章选择生效"
+      ]
+    },
+    {
+      "id": "theDrownedQuarter",
+      "node": "theDrownedQuarter",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口：expeditionPrep（路线环）。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙"
+      ]
+    },
+    {
+      "id": "theApiary",
+      "node": "theApiary",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口：expeditionPrep（路线环）；结局 4 的跳章由 apiaryShortcut 承接。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙",
+        "TheWesternWall 结局 3 / Apiary 结局 4 的跳章选择生效"
+      ]
+    },
+    {
+      "id": "theGrandVault",
+      "node": "theGrandVault",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口：expeditionPrep（路线环）。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙"
+      ]
+    },
+    {
+      "id": "courtOfTheAncients",
+      "node": "courtOfTheAncients",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口：expeditionPrep（路线环）。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙"
+      ]
+    },
+    {
+      "id": "obsidianCanyons",
+      "node": "obsidianCanyons",
+      "kind": "scenario",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役层只声明流程图节点与出口（章节玩法逻辑由该章 scenario worker 的 literal/<chapterId>.json 记账）；路线由 routeRouter 按 theExpeditionHeadedWest/East 与已完成关卡决定。 出口：expeditionPrep（路线环）。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙"
+      ]
+    },
+    {
+      "id": "interludeOne",
+      "node": "interludeOne",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 CampaignStep (InterludeStep 1)：读 anOfferYouCantRefuse.interlude1/interlude1Continued 正文，随后逐人领任务（见 taskChoice）。",
+      "evidence": [
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达",
+        "Interlude I：perInvestigator 节点让两名调查员各领不同任务（history.choices 落账）",
+        "Interlude I：重复选择同一任务时按规范顺序回退（内容层去重）"
+      ]
+    },
+    {
+      "id": "taskChoice",
+      "node": "taskChoice",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "逐人领任务已用引擎 perInvestigator choice 节点接线：每个 active 调查员各答一次（history.choices），afterChoiceEffects 的 claimTasks 落 claimProgress + 任务卡入战役牌组；同一任务不能被两人重复领取（重复选择由内容层按 TDC_TASKS 规范顺序回退）。每座位看到的选项集不按已领任务过滤、引擎对全部 active 座位询问，属引擎口径限制（见 limitations[0]），机械结果与印刷一致。",
+      "evidence": [
+        "Interlude I：perInvestigator 节点让两名调查员各领不同任务（history.choices 落账）",
+        "Interlude I：重复选择同一任务时按规范顺序回退（内容层去重）"
+      ]
+    },
+    {
+      "id": "interludeOneDecision",
+      "node": "interludeOneDecision",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 DoStep 2：accept → anOfferAccepted（interlude4）；refuse → anOfferRefused（interlude3，gameOver）。",
+      "evidence": [
+        "拒绝邀约 → 战役以失败结束（campaignLost）",
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷"
+      ]
+    },
+    {
+      "id": "anOfferAccepted",
+      "node": "anOfferAccepted",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "接受提议正文（anOfferYouCantRefuse.interlude4）→ expeditionChoice。",
+      "evidence": [
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达"
+      ]
+    },
+    {
+      "id": "anOfferRefused",
+      "node": "anOfferRefused",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "拒绝提议正文（anOfferYouCantRefuse.interlude3）→ campaignLostEnd（参考 gameOver）。",
+      "evidence": [
+        "拒绝邀约 → 战役以失败结束（campaignLost）"
+      ]
+    },
+    {
+      "id": "expeditionChoice",
+      "node": "expeditionChoice",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": true,
+      "note": "西线已按参考 westernChaosTokens 实现：记录 theExpeditionHeadedWest + Andy Van Nortwick（11766）入领队牌组 + 移除 1 tablet、加入 1 cultist。残余子句（东线）：参考实现 `Campaigns/TheDrownedCity.hs` 东线只留注释 `-- TODO: swap a chaos token (remove 1 / add 1) for the remainder of the campaign, per the Eastern Expedition setup`，而 interlude 文本（interludes.json#expeditionToRlyeh.easternExpedition）未给具体标记与方向；本层东线只记录 theExpeditionHeadedEast、发放 Ruby Standish（11765），不换取混乱标记（无印刷文面可依据，属未完成子句而非可内容闭合项）。",
+      "evidence": [
+        "远征方向数据与处理器：西线换混乱标记、东线发放 Ruby",
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙"
+      ]
+    },
+    {
+      "id": "theAwakening",
+      "node": "theAwakening",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 CampaignStep (InterludeStep 3)：awakening1 + checkCampaignLog → theAwakeningBranch。",
+      "evidence": [
+        "Interlude III 符号替换与尾声 handler 已注册",
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达"
+      ]
+    },
+    {
+      "id": "theAwakeningBranch",
+      "node": "theAwakeningBranch",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "按「是否持有任一 R’lyeh 文物」二选一：有 → theAwakeningArtifact，无 → theAwakeningNoArtifact（参考 anyM getHasRecord rlyehArtifacts）。",
+      "evidence": [
+        "Interlude III 符号替换与尾声 handler 已注册"
+      ]
+    },
+    {
+      "id": "theAwakeningArtifact",
+      "node": "theAwakeningArtifact",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "准确镜像参考：移除全部 cultist/tablet/elderthing 后各加 2（flow 效果 {type:\"replaceChaosFamily\", tokens:[2×cultist,2×tablet,2×elderthing]}）。",
+      "evidence": [
+        "Interlude III 符号替换与尾声 handler 已注册"
+      ]
+    },
+    {
+      "id": "theAwakeningNoArtifact",
+      "node": "theAwakeningNoArtifact",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "准确镜像参考：移除符号族后加 1 cultist / 1 tablet / 2 elderthing。",
+      "evidence": [
+        "Interlude III 符号替换与尾声 handler 已注册"
+      ]
+    },
+    {
+      "id": "theAwakeningConclusion",
+      "node": "theAwakeningConclusion",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "awakening4 + proceedToReturnToArkham → returnToArkhamBranch。",
+      "evidence": [
+        "Interlude III 符号替换与尾声 handler 已注册"
+      ]
+    },
+    {
+      "id": "returnToArkhamBranch",
+      "node": "returnToArkhamBranch",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "按文物持有二选一 returnToArkhamWithArtifact / WithoutArtifact（对应 returnToArkham1/2 正文）。",
+      "evidence": [
+        "Interlude IV：任务进度换算经验、≥5 换完成卡并写 §4 记录、失败走创伤/混乱袋降档分支",
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达"
+      ]
+    },
+    {
+      "id": "returnToArkhamWithArtifact",
+      "node": "returnToArkhamWithArtifact",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": true,
+      "note": "任务结算已完整消费印刷条款：8 条任务的进度→经验（1:1）；进度 ≥5 换完成面任务卡并写对应 §4 记录（isStrongInTheirFaith/madeBank/understandsTheFuture/foundTheirTrueHome/sworeAnOathToProtectOthers/foundNewWork/pulledTheirWeight/learnedTheSecretTruth，Dreams of Destruction 另加 1 枚 +1 标记）；7 条失败分支逐条结算（walkInFaith 精神创伤+lostTheirFaith；dreamsOfDestruction 精神创伤+移 elderSign；doNoHarm 精神创伤+加 tablet；toeTheLine 肉体创伤+2 枚非符号标记各降 2 档；proveYourWorth 精神创伤；plumbTheDepths 精神创伤+加 skull）；NPLH 逐人二选一创伤由 nplhTraumaChoice 节点结算；Doom I noResolution 随机弱点在 Part II 进入时结算。残余单一子句（Good Money 失败）：印刷要求「搜索收藏，从可选的 Injury/Criminal 基础弱点中选择一张加入牌组」；campaign 效果处理器同步执行、拿不到 requestChoice，本层改为从 basicWeaknessPool 过滤 traits 后自动取候选最低卡号。当前 TDC required-pack 弱弱点池中 Injury/Criminal 仅 01101（唯一候选，结果等价）；若收藏/池扩充为多候选则不等价（需引擎给 campaign handler 逐人选择读点）。",
+      "evidence": [
+        "Interlude IV：8 条任务的失败/完成分支逐条完整（参考 ForInvestigator InterludeStep 4）",
+        "Good Money 失败：按 traits 搜收藏加基础弱点；已持有同名/同印刷则跳过",
+        "No Place Like Home 失败二选一创伤：逐人选择、只作用于失败者"
+      ]
+    },
+    {
+      "id": "returnToArkhamWithoutArtifact",
+      "node": "returnToArkhamWithoutArtifact",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": true,
+      "note": "任务结算已完整消费印刷条款：8 条任务的进度→经验（1:1）；进度 ≥5 换完成面任务卡并写对应 §4 记录（isStrongInTheirFaith/madeBank/understandsTheFuture/foundTheirTrueHome/sworeAnOathToProtectOthers/foundNewWork/pulledTheirWeight/learnedTheSecretTruth，Dreams of Destruction 另加 1 枚 +1 标记）；7 条失败分支逐条结算（walkInFaith 精神创伤+lostTheirFaith；dreamsOfDestruction 精神创伤+移 elderSign；doNoHarm 精神创伤+加 tablet；toeTheLine 肉体创伤+2 枚非符号标记各降 2 档；proveYourWorth 精神创伤；plumbTheDepths 精神创伤+加 skull）；NPLH 逐人二选一创伤由 nplhTraumaChoice 节点结算；Doom I noResolution 随机弱点在 Part II 进入时结算。残余单一子句（Good Money 失败）：印刷要求「搜索收藏，从可选的 Injury/Criminal 基础弱点中选择一张加入牌组」；campaign 效果处理器同步执行、拿不到 requestChoice，本层改为从 basicWeaknessPool 过滤 traits 后自动取候选最低卡号。当前 TDC required-pack 弱弱点池中 Injury/Criminal 仅 01101（唯一候选，结果等价）；若收藏/池扩充为多候选则不等价（需引擎给 campaign handler 逐人选择读点）。",
+      "evidence": [
+        "Interlude IV：8 条任务的失败/完成分支逐条完整（参考 ForInvestigator InterludeStep 4）",
+        "Good Money 失败：按 traits 搜收藏加基础弱点；已持有同名/同印刷则跳过",
+        "No Place Like Home 失败二选一创伤：逐人选择、只作用于失败者"
+      ]
+    },
+    {
+      "id": "nplhTraumaChoice",
+      "node": "nplhTraumaChoice",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "No Place Like Home 失败二选一创伤已用 perInvestigator choice 节点逐人接线：答案写 history.choices，nplhTraumaChoices 只对「NPLH 未完成」的失败者结算其本人所选创伤（未领取/已完成者的答案被忽略；参考 sufferPhysicalTrauma/sufferMentalTrauma）。引擎会对全部 active 调查员发起询问，属引擎口径限制（见 limitations[0]）。",
+      "evidence": [
+        "No Place Like Home 失败二选一创伤：逐人选择、只作用于失败者",
+        "Interlude IV：8 条任务的失败/完成分支逐条完整（参考 ForInvestigator InterludeStep 4）"
+      ]
+    },
+    {
+      "id": "finale",
+      "node": "finale",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 CampaignSpecificStep \"finale\"：读 finale.body → theDoomOfArkhamPartI。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败",
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达"
+      ]
+    },
+    {
+      "id": "expeditionPrep",
+      "node": "expeditionPrep",
+      "kind": "interlude",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": true,
+      "note": "内容层设计口径（参考实现无对应步骤）：6 条远征章每次结算后进入一次 expeditionPrep（interlude 节点，共 6 次，位于各 scenario.next → routeRouter 之间）。作用是提供引擎唯一的购牌/升级窗读点——`src/engine/campaign-flow.js#progressCampaign` 只在 `node.type === \"interlude\" && node.upgrades !== false` 时 `campaign.upgradesAllowed=true` 并 `openDraftUpgrades`；没有该停点则跨关未花费经验无法消费。节点无卡牌效果、不开检定、不改记录；标题为内容层中文（非官方叙事）。参考实现把 XP 消费放在幕间固定步骤，本层按章结算后统一给窗（设计口径，非规则差异）。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙",
+        "战役层存档重放：flow/records/recordSets/progressTracks 恢复等价，续跑一个停点结果确定"
+      ]
+    },
+    {
+      "id": "westernWallShortcut",
+      "node": "westernWallShortcut",
+      "kind": "route",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": true,
+      "note": "内容设计口径 + 子句范围差：参考 `TheWesternWall.hs#ScenarioResolution` 在 **Resolution 1** 与 **西线 NoResolution** 时调用 `chooseResolution3`（选 The Drowned Quarter / The Apiary）；本层由 routeRouter 只在 `headedWest && scenarioResults 中 theWesternWall === resolution3 && theDrownedQuarter 未完成 && theApiary 未完成` 时进入本节点（任务口径指定「西线结局 3」）。选项与去向（DQ/Apiary）与参考一致；未覆盖参考的 res1/noRes 触发时机（其余结局按线性路线推进），东线不会进入（避免回跳已完成的章）。",
+      "evidence": [
+        "TheWesternWall 结局 3 / Apiary 结局 4 的跳章选择生效",
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷"
+      ]
+    },
+    {
+      "id": "apiaryShortcut",
+      "node": "apiaryShortcut",
+      "kind": "route",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": true,
+      "note": "内容设计口径 + 子句范围差：参考 `TheApiary.hs#resolveTheApiary` 在 **东线 Resolution 3 / 东线 NoResolution** 时 `push R4`（选 The Drowned Quarter / The Western Wall）；Resolution 4 本身是已进入 R4 后的选择结算。本层由 routeRouter 只在 `scenarioResults 中 theApiary === resolution4 && theDrownedQuarter 未完成 && theWesternWall 未完成` 时进入本节点。选项与去向（DQ/WW）与参考一致；触发时机绑定任务口径的「结局 4」，未覆盖参考的 res3/noRes 触发路径。",
+      "evidence": [
+        "TheWesternWall 结局 3 / Apiary 结局 4 的跳章选择生效",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙"
+      ]
+    },
+    {
+      "id": "sepulchreGate",
+      "node": "sepulchreGate",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 DoStep 1：≥1 件 R’lyeh 文物且已翻译 ≥10 个字形 → 进入第二步；否则跳过剧本直接 Interlude III。",
+      "evidence": [
+        "Sepulchre 门槛纯函数：第一门 ≥1 文物 + ≥10 字形；第二门 5 文物 + 26 字形 + 内殿解封",
+        "Sepulchre 第一门不满足 → 跳过剧本直接 Interlude III"
+      ]
+    },
+    {
+      "id": "sepulchreGateRouter",
+      "node": "sepulchreGateRouter",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "第一门条件的有序规则链（prepared / unprepared），与参考 if prepared then doStep 2 else setNextCampaignStep TheAwakening 同构。",
+      "evidence": [
+        "Sepulchre 第一门不满足 → 跳过剧本直接 Interlude III"
+      ]
+    },
+    {
+      "id": "sepulchreGateStep2",
+      "node": "sepulchreGateStep2",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 DoStep 2：5 件 R’lyeh 文物全部获得 + 26 个字形全部翻译 + 内殿解封 才进入第三步。",
+      "evidence": [
+        "Sepulchre 门槛纯函数：第一门 ≥1 文物 + ≥10 字形；第二门 5 文物 + 26 字形 + 内殿解封",
+        "Sepulchre 第二门不满足 → 混乱袋永久加入 1 个 0 标记，然后 Interlude III"
+      ]
+    },
+    {
+      "id": "sepulchreGateStep2Router",
+      "node": "sepulchreGateStep2Router",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "第二门条件的有序规则链（fullyPrepared / addZeroToken）。",
+      "evidence": [
+        "Sepulchre 第二门不满足 → 混乱袋永久加入 1 个 0 标记，然后 Interlude III",
+        "Sepulchre 门槛纯函数：第一门 ≥1 文物 + ≥10 字形；第二门 5 文物 + 26 字形 + 内殿解封"
+      ]
+    },
+    {
+      "id": "sepulchreAddZero",
+      "node": "sepulchreAddZero",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考「否则给战役混乱袋永久加入 1 个 0 标记」：flow 效果 {type:\"chaos\", token:\"0\", amount:1} 走 changeChaosBag(permanent) → theAwakening。",
+      "evidence": [
+        "Sepulchre 第二门不满足 → 混乱袋永久加入 1 个 0 标记，然后 Interlude III"
+      ]
+    },
+    {
+      "id": "sepulchreDecision",
+      "node": "sepulchreDecision",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 DoStep 3：knowBetter（各人任务进度 +1、记录 theInvestigatorsDidNotConfrontTheNightmare→TheAwakening）或 layItToRest（进入 sepulchreOfTheSleeper 剧本）。",
+      "evidence": [
+        "Sepulchre 三结局：knowBetter（进度+1、记录梦魇）/ layItToRest 胜利 / layItToRest 失败",
+        "Sepulchre knowBetter：每名有任务的调查员进度 +1 且记录梦魇"
+      ]
+    },
+    {
+      "id": "sepulchreAftermath",
+      "node": "sepulchreAftermath",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 Sepulchre ScenarioResolution：resolution1 → EpilogueStep（战役胜利）；noResolution → gameOver（campaignLostEnd）；其它兜底回 TheAwakening。",
+      "evidence": [
+        "Sepulchre 三结局：knowBetter（进度+1、记录梦魇）/ layItToRest 胜利 / layItToRest 失败",
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "doomAftermath",
+      "node": "doomAftermath",
+      "kind": "settlement",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 Doom of Arkham Part II：noResolution → gameOver（campaignLostEnd）；resolution1/2/3 → EpilogueStep。记录写入由章节结局声明完成。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "epilogue",
+      "node": "epilogue",
+      "kind": "epilogue",
+      "file": "content/campaigns/theDrownedCity/epilogue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 CampaignStep EpilogueStep：读 epilogue.body + checkCampaignLog，handler 记录读到的分支摘要。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败",
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达"
+      ]
+    },
+    {
+      "id": "epilogueRouter",
+      "node": "epilogueRouter",
+      "kind": "epilogue",
+      "file": "content/campaigns/theDrownedCity/epilogue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "参考 Campaign Log 检查顺序的有序规则链：1 阿卡姆城被毁灭；2 被驱离或（被放逐且阿卡姆被摧毁）；3 被放逐；4 阻止苏醒；都不命中 → end（参考 gameOver）。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败",
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达"
+      ]
+    },
+    {
+      "id": "epilogue1",
+      "node": "epilogue1",
+      "kind": "epilogue",
+      "file": "content/campaigns/theDrownedCity/epilogue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "尾声 1（epilogue.epilogue1.title/body）→ end；outcome defeat（参考 cthulhuAnnihilatedTheCityOfArkham）。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "epilogue2",
+      "node": "epilogue2",
+      "kind": "epilogue",
+      "file": "content/campaigns/theDrownedCity/epilogue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "尾声 2（epilogue.epilogue2.title/body）→ end；outcome victory（cthulhuWasDrivenAway 或 banished+arkhamDestroyed）。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "epilogue3",
+      "node": "epilogue3",
+      "kind": "epilogue",
+      "file": "content/campaigns/theDrownedCity/epilogue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "尾声 3（epilogue.epilogue3.title/body）→ end；outcome victory（cthulhuWasBanished）。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "epilogue4",
+      "node": "epilogue4",
+      "kind": "epilogue",
+      "file": "content/campaigns/theDrownedCity/epilogue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "尾声 4（epilogue.epilogue4.title/body）→ end；outcome victory（theInvestigatorsHaltedCthulhusAwakening）。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败",
+        "Sepulchre 三结局：knowBetter（进度+1、记录梦魇）/ layItToRest 胜利 / layItToRest 失败"
+      ]
+    },
+    {
+      "id": "routeRouter",
+      "node": "routeRouter",
+      "kind": "route",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": true,
+      "note": "内容设计口径：参考各章 `ScenarioResolution` 用逐条 `endOfScenarioThen` 指定下一章，包含回退/绕行分支——TheWesternWall: res1→(西线)选 DQ/Apiary、res2/noRes→(东线)Sepulchre、(西线 noRes→选 DQ/Apiary)；TheDrownedQuarter: 任意结局→(西线)Apiary/(东线)WesternWall；TheApiary: res1/2→GrandVault、res3/noRes→(西线)GrandVault/(东线)R4；TheGrandVault: res1→Court、res2→Apiary、noRes→(西线)Court/(东线)Apiary；CourtOfTheAncients: res1→Obsidian、res2→GrandVault、noRes→(西线)Obsidian/(东线)GrandVault；ObsidianCanyons: res1→Sepulchre、res2→Court、noRes→(西线)Sepulchre/(东线)Court。本层按任务口径的**西线/东线线性顺序**推进（西：WW→DQ→Apiary→GV→CotA→OC；东：OC→CotA→GV→Apiary→DQ→WW），只逐条镜像两条点名跳章（WW res3、Apiary res4），其余结局不改下一章，全部 6 章完成后进入 Sepulchre 门。属内容层路线简化（设计口径），不逐条镜像参考的回退/绕行分支。",
+      "evidence": [
+        "西线逐章顺序：西墙 → 淹没城区 → 养育场 → 大秘库 → 古代议庭 → 黑曜石峡谷",
+        "东线逐章顺序：黑曜石峡谷 → 古代议庭 → 大秘库 → 养育场 → 淹没城区 → 西墙",
+        "TheWesternWall 结局 3 / Apiary 结局 4 的跳章选择生效"
+      ]
+    },
+    {
+      "id": "campaignLostEnd",
+      "node": "campaignLostEnd",
+      "kind": "end",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役失败终点（拒绝提议 / Sepulchre noResolution / Doom II noResolution），outcome campaignLost。",
+      "evidence": [
+        "拒绝邀约 → 战役以失败结束（campaignLost）",
+        "Sepulchre 三结局：knowBetter（进度+1、记录梦魇）/ layItToRest 胜利 / layItToRest 失败",
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败"
+      ]
+    },
+    {
+      "id": "end",
+      "node": "end",
+      "kind": "end",
+      "file": "content/campaigns/theDrownedCity/flow.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "战役完成终点（outcome campaignComplete）；尾声分支结束后进入。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败",
+        "flow 通过战役图注册期校验，且 10 个 scenario 节点/终点结构可达"
+      ]
+    },
+    {
+      "id": "tdcPrologue",
+      "node": null,
+      "kind": "handler",
+      "file": "content/campaigns/theDrownedCity/prologue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "registerCampaignEffectHandler(\"tdcPrologue\")：campaignStart 幂等初始化（四档混乱袋、R’lyeh 地图、字形容器）。",
+      "evidence": [
+        "序幕 handler：初始化四档混乱袋与 R’lyeh 地图 7 条目（幂等）",
+        "战役清单：10 章、四档混乱袋、unlock 闭包、status development、handler id"
+      ]
+    },
+    {
+      "id": "tdcInterludes",
+      "node": null,
+      "kind": "handler",
+      "file": "content/campaigns/theDrownedCity/interludes.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "registerCampaignEffectHandler(\"tdcInterludes\") 聚合实现完整（claimTasks/nplhTraumaChoices/expedition/awakening/returnToArkham/doomWeaknesses/sepulchreKnowBetter/routeShortcut/addZeroToken/layItToRest）。逐人选择的引擎限制见 limitations[0]；残余差异分别记在 returnToArkhamWith/WithoutArtifact（Good Money 选择）、expeditionChoice（东线换标记）与内容设计口径节点，不在 handler 条目重复计数。",
+      "evidence": [
+        "Interlude I：perInvestigator 节点让两名调查员各领不同任务（history.choices 落账）",
+        "Interlude I：重复选择同一任务时按规范顺序回退（内容层去重）",
+        "Interlude IV：8 条任务的失败/完成分支逐条完整（参考 ForInvestigator InterludeStep 4）",
+        "No Place Like Home 失败二选一创伤：逐人选择、只作用于失败者",
+        "Good Money 失败：按 traits 搜收藏加基础弱点；已持有同名/同印刷则跳过",
+        "Doom I 无结局：进入 Part II 时每人随机搜一张 Injury/Madness 基础弱点"
+      ]
+    },
+    {
+      "id": "tdcEpilogue",
+      "node": null,
+      "kind": "handler",
+      "file": "content/campaigns/theDrownedCity/epilogue.js",
+      "implemented": true,
+      "approximation": false,
+      "note": "registerCampaignEffectHandler(\"tdcEpilogue\")：按 tdcEpilogueBranch 记录命中分支摘要（只读，不新增战役记录键）。",
+      "evidence": [
+        "全流程终点可达：Doom II 结局 → 尾声 1/2/3 分支；noResolution → 战役失败",
+        "prologue / Interlude I–IV / Sepulchre 门 / 尾声节点全部可达"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "implemented": 50,
+    "approximation": 7,
+    "notImplemented": 0,
+    "evidenceMissing": 0,
+    "engineLimitations": 1
+  },
+  "campaignPrimitives": {
+    "landed": [
+      "perInvestigatorChoice（taskChoice/nplhTraumaChoice）",
+      "replaceChaosTokens+lowerChaosToken（Toe the Line）",
+      "basicWeaknessPool+traits（Good Money）",
+      "basicWeaknessPool 随机 Injury/Madness（Doom I noResolution → Part II 进入效果）",
+      "任务结算完整性逐条测试（8 失败分支 + 8 完成分支）"
+    ],
+    "wiringTests": [
+      "Interlude I：perInvestigator 节点让两名调查员各领不同任务（history.choices 落账）",
+      "Interlude I：重复选择同一任务时按规范顺序回退（内容层去重）",
+      "No Place Like Home 失败二选一创伤：逐人选择、只作用于失败者",
+      "Interlude IV：任务进度换算经验、≥5 换完成卡并写 §4 记录、失败走创伤/混乱袋降档分支",
+      "Good Money 失败：按 traits 搜收藏加基础弱点；已持有同名/同印刷则跳过",
+      "Doom I 无结局：进入 Part II 时每人随机搜一张 Injury/Madness 基础弱点",
+      "Interlude IV：8 条任务的失败/完成分支逐条完整（参考 ForInvestigator InterludeStep 4）"
+    ]
+  },
+  "limitations": [
+    {
+      "id": "perInvestigatorAlwaysAsksAll",
+      "affects": [
+        "taskChoice",
+        "nplhTraumaChoice"
+      ],
+      "detail": "引擎 perInvestigator choice：对 status===\"active\" 的全部座位依次 requestChoice，且每个座位拿到同一组（按 campaign 记录过滤后的）选项——没有 optionsFor(seat) / per-seat when，内容层无法把「已领任务」或「NPLH 未失败者」从该座位选项里排除。内容层只能 afterChoiceEffects 去重（taskChoice 重复选择回退）或忽略无效答案（NPLH 只结算失败者），机械结算与印刷一致；玩家会看到多余的询问/选项。参考实现分别用 labeledValidate' 禁用已领任务、只在 ForInvestigator 内询问失败者。",
+      "engineReadPoint": "games/arkhamhorror/src/campaign/campaign-flow.js#validateCampaignGraph（perInvestigator 分支）与 #walkCampaign（active 座位循环）；games/arkhamhorror/src/engine/campaign-flow.js#progressCampaign 的 choose 包装（seats meta）",
+      "desiredInterface": "perInvestigator 节点增加 optionsFor(seat) 或 options[].when 的座位参数；或引擎给 campaign handler 注入受信任 ctx.requestChoice({seat,...})。",
+      "evidence": [
+        "Interlude I：perInvestigator 节点让两名调查员各领不同任务（history.choices 落账）",
+        "Interlude I：重复选择同一任务时按规范顺序回退（内容层去重）",
+        "No Place Like Home 失败二选一创伤：逐人选择、只作用于失败者"
+      ]
+    }
+  ],
+  "reviewedReadPoints": [
+    {
+      "readPoint": "gameEnds 卡级窗口",
+      "verdict": "不适用：任务「游戏结束时 mark progress」的读点在任务卡条目（_shared/tasks/*.js），战役层在关卡结算后读取 campaign.progressTracks，不消费该窗口。"
+    },
+    {
+      "readPoint": "resourcesGained 窗口",
+      "verdict": "不适用：Good Money 的「获得资源时放置资源」同样在任务卡条目，战役层只消费进度值。"
+    },
+    {
+      "readPoint": "entryToll",
+      "verdict": "不适用：地点进入费用属场景/地点级（11623 等），campaign 层无消费点。"
+    },
+    {
+      "readPoint": "leavesPlayTo",
+      "verdict": "不适用：卡牌离场去向属卡级/场景级（剧情资产、神器归属），campaign 层无消费点。"
+    },
+    {
+      "readPoint": "cannotTriggerAbilityTraits",
+      "verdict": "不适用：特性禁触发是卡级读点（11752），战役层无消费点。"
+    }
+  ]
+}

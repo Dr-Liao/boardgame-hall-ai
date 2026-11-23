@@ -1,0 +1,253 @@
+{
+  "chapterId": "theWesternWall",
+  "generatedBy": "scenario-alpha teammate round-2",
+  "entries": [
+    {
+      "code": "11517",
+      "file": "content/campaigns/theDrownedCity/scenarios/theWesternWall/definition.js",
+      "kind": "scenarioReference",
+      "implemented": true,
+      "approximation": false,
+      "note": "提示卡：四档混乱标记（skull=层级 / 层级+2，cultist/tablet/elder_thing 与完全淹没联动）、5 层地点相邻规则、两套 Setup（西线/东线）、结局 1/2/3/无结局。",
+      "evidence": [
+        "P7 theWesternWall 章节结构：20 张条目、13 地点实例、2 幕、1 议程、4 结局键",
+        "P7 theWesternWall 混乱标记：四档符号、层级/淹没相关修正与自动失败"
+      ]
+    },
+    {
+      "code": "11518",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11518.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "淹没的道路（毁灭阈值 13）：地点按行相邻（引擎 map rows）；完全淹没地点回合开始挣扎呼吸（mechanics.water.air，5 直接伤害）；背面全体被击败+1 精神创伤。",
+      "evidence": [
+        "P7 theWesternWall 幕背面：西线 R1 → 结局 3（战役跳章）、东线 → 结局 2；西线无结局也绑结局 3",
+        "P7 theWesternWall 章节结构：20 张条目、13 地点实例、2 幕、1 议程、4 结局键"
+      ]
+    },
+    {
+      "code": "11519",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11519.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "下潜深渊：[fast] 团队共付 1[per_investigator] 线索降低所在地点淹没；目标全员到黑曜石地基，达成后 api.choose 询问「推进/暂不推进」，只有 advance 才推进，skip 记本幕+本回合（本轮不重复询问）。",
+      "evidence": [
+        "P7 theWesternWall 幕目标：达成后询问推进/跳过（skip 不推进且本幕本回合不重复询问）",
+        "P7 theWesternWall 幕背面：西线 R1 → 结局 3（战役跳章）、东线 → 结局 2；西线无结局也绑结局 3"
+      ]
+    },
+    {
+      "code": "11520",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11520.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "攀上高墙：与 11519 同构（目标全员到西墙）；达成后 api.choose 询问推进/跳过。",
+      "evidence": [
+        "P7 theWesternWall 幕目标：达成后询问推进/跳过（skip 不推进且本幕本回合不重复询问）",
+        "P7 theWesternWall 幕背面：西线 R1 → 结局 3（战役跳章）、东线 → 结局 2；西线无结局也绑结局 3"
+      ]
+    },
+    {
+      "code": "11521",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11521.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "险恶道路 Slick Steps（×2）：X=层级；从上方进入受 1 伤害、从下方进入受 1 恐惧；有线索时不能进入；shroud=层级。",
+      "evidence": [
+        "P7 theWesternWall 险恶道路：不能从有线索的地点进入；进入效果按上下方向结算"
+      ]
+    },
+    {
+      "code": "11522",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11522.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "险恶道路 Eroded Shelf（×2）：进入时敏捷(层级) 失败受 1 伤害并提高淹没；有线索时不能进入。",
+      "evidence": [
+        "P7 theWesternWall 险恶道路：不能从有线索的地点进入；进入效果按上下方向结算"
+      ]
+    },
+    {
+      "code": "11523",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11523.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "险恶道路 Precarious Climb：进入时意志(层级) 失败受 1 恐惧并提高淹没。",
+      "evidence": [
+        "P7 theWesternWall 险恶道路：不能从有线索的地点进入；进入效果按上下方向结算"
+      ]
+    },
+    {
+      "code": "11524",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11524.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "险恶道路 Deadly Pass：进入时意志(层级) 失败提高淹没；无法提高时用 api.choose 让玩家选择自己控制的一张[[盟友]]支援，再经 api.discardAsset 弃置。",
+      "evidence": [
+        "P7 theWesternWall 11524 致命通道：淹没无法提高时由玩家选择弃掉自己控制的[[盟友]]支援",
+        "P7 theWesternWall 险恶道路：不能从有线索的地点进入；进入效果按上下方向结算"
+      ]
+    },
+    {
+      "code": "11525",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11525.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "险恶道路 Shallow Den：揭示时生成横置的珊瑚星之眷族（11727），并调用 P7 已落地原语 api.preventEnemyReadyNextUpkeep 使其下一补给阶段不重整（phases.js 消费 skipNextUpkeepReady 一次后清除；无运行时 api 时 behavior 退回写同一引擎读点）。",
+      "evidence": [
+        "P7 theWesternWall 第二轮阶段2：11525 珊瑚星之眷族调用 preventEnemyReadyNextUpkeep，11535 敌军阶段末用 placeDoomOnCard",
+        "P7 theWesternWall 险恶道路：不能从有线索的地点进入；进入效果按上下方向结算"
+      ]
+    },
+    {
+      "code": "11526",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11526.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "沉没阶梯：揭示后把放一边的水下秘库放入上/下一行的空格。",
+      "evidence": [
+        "P7 theWesternWall 沉没阶梯：揭示后把水下秘库放到上一行或下一行"
+      ]
+    },
+    {
+      "code": "11527",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11527.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "淹没棚屋：深潜者敌人移动时视为与每处完全淹没地点双向互连，反之亦然（behavior.enemyConnections，turn.js/movement.js 既有 enemyConnections 钩子；不改存档连接）。",
+      "evidence": [
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11528",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11528.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "破碎遗迹[rune_v]：[action] 未淹没时发现符文 V（陌生人），胜利 1。",
+      "evidence": [
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11529",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11529.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "黑曜石地基：[action] 智力(3) 成功抽取放一边的海底壁画（11531）。",
+      "evidence": [
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11530",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11530.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "西墙：[action][action] 抽 3 张（每场游戏限一次）；shroud=层级。",
+      "evidence": [
+        "P7 theWesternWall saveReplay：saveSnapshot/readSnapshot 恢复后状态等价，西墙抽 3 张动作结果一致"
+      ]
+    },
+    {
+      "code": "11531",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11531.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "海底壁画：显现经 api.attachToLocation 附属到当前地点（显现不能取消 = cannotBeCanceledRevelation）；「不能离场」= 引擎读点 cannotLeavePlay：scenario-decks.js#encounterCardCannotLeavePlay，detachEncounterAttachment / detachEncounterAttachmentById / discardEncounterAttachment 统一拒绝；两次检定翻面行动由 behavior.twwSeafloorFrieze 结算（背面 11531b 不声明 cannotLeavePlay，可正常离场）。",
+      "evidence": [
+        "P7 theWesternWall 11531 海底壁画不能离场：条目声明 cannotLeavePlay、背面 11531b 不声明",
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11531b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11531b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "剧情面：叙事；符文 W（寄生虫）已翻译；本卡加入胜利区（由 behavior.friezeFlipAction 结算）。",
+      "evidence": [
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11532",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11532.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "水下秘库[rune_z]：[action] 智力(层级) 成功翻面结算 11532b；shroud 5、每调查员 1 线索、胜利 1。",
+      "evidence": [
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11532b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11532b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "剧情面：叙事；符文 Z（城市）已翻译；翻回地点面且不能再翻（由 behavior.vaultFlipAction 结算）。",
+      "evidence": [
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11533",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11533.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "深潜者主母：猎手；生成=任意已揭示地点（尽可能淹没棚屋）；进场搜索遭遇牌库/弃牌堆的深潜者敌人生成在本地点。",
+      "evidence": [
+        "P7 theWesternWall 深潜者主母进场：从遭遇牌库找出深潜者敌人并生成"
+      ]
+    },
+    {
+      "code": "11534",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11534.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "“小心！”：显现 encounterResolve 检定 intellect(3) 失败经 api.threat 入威胁区；「每轮首次进入淹没地点」由 behavior.locationEntered 结算（引擎所有位移入口 relocateInvestigator 与地点移出改道 removeLocation 都调用该钩子；TWW 无绕开路径）；回合结束 threatEffect.endTurnTest 由 turn.js#runThreatEndTurn 检定并弃卡。",
+      "evidence": [
+        "P7 theWesternWall 第二轮接线：11535 敌军阶段末放毁灭弃自身、11534 失败入威胁区并按轮恐惧",
+        "P7 theWesternWall 其余专属卡：淹没棚屋动态连接、破碎遗迹符文 V、黑曜石地基抽海底壁画、水下秘库/海底壁画翻面"
+      ]
+    },
+    {
+      "code": "11535",
+      "file": "src/cards/encounter-entries/theDrownedCity/theWesternWall/11535.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "猎食寄生虫：冷漠/猎手/猎物=持有者（definition 解析）；生成=连接地点（尽可能为空）；敌军阶段结束时领队用 api.choose 选一张所在地点玩家卡放 1 毁灭后弃自身；Do No Harm 结局把本卡加入牌库。",
+      "evidence": [
+        "P7 theWesternWall 11535 猎食寄生虫：敌军阶段末由领队选择所在地点的一张玩家卡放毁灭",
+        "P7 theWesternWall 第二轮接线：11535 敌军阶段末放毁灭弃自身、11534 失败入威胁区并按轮恐惧"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "implemented": 21,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

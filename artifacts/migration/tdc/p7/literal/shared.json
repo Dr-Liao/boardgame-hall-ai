@@ -1,0 +1,685 @@
+{
+  "chapterId": "shared",
+  "generatedBy": "shared-encounters teammate round-8 (2026-11-20, conditional keywords + token-cancel e2e)",
+  "scope": "CONTRACT §6 共享遭遇 15 组 54 卡（13 组 32 卡 + tasks 16 面 + tdc_expedition 6 张）",
+  "judgementRules": [
+    "implemented 取条目真实 implemented 字段（false 不得在账本里写成已实现）。",
+    "approximation：note 含「近似/未实现/未接线/仅数据/blocked」等字样、或该卡印刷行为仍有子句未消费 → true；「无近似项」「与印刷一致」这类否定/等价说明不计；每条的判定理由见 judgement。",
+    "evidence 必须是两份共享测试文件里真实存在的 test 标题（标题含该卡号优先，未含卡号时用确有针对该卡的通用/引擎用例）。"
+  ],
+  "entries": [
+    {
+      "code": "11721",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/stowaways/11721.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "冷漠。巡逻(最近的另一名其上没有毁灭标记的敌人)。 / 强制 - 敌军阶段结束时：在本地点另一名非[[精英]]敌人上放置1个毁灭标记。然后，弃掉偷渡者工蜂。",
+      "judgement": "冷漠/巡逻/敌军阶段结束放毁灭并弃自身全部接线（definitions 解析关键词 + enemyRule.patrolTarget + api.doomOn/discardEnemy）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11721 偷渡者工蜂：敌军阶段结束在另一名非精英敌人上放毁灭，然后弃掉自己；巡逻目标为无毁灭敌人"
+      ]
+    },
+    {
+      "code": "11722",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/stowaways/11722.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 将感染！放置入场，位于你的威胁区。每位调查员限1张。 / 强制 - 你在有另一位调查员或一名[[偷渡者]]敌人的地点结束回合后：在感染！上放置1个毁灭标记。 / [action]：检定[willpower](3)。如果你失败，受到1点伤害。如果你成功，弃掉感染！",
+      "judgement": "威胁区/每人限 1/回合结束放毁灭/意志 3 摆脱全部接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11722 感染！：显现进威胁区并判重；回合结束在危险地点放毁灭；摆脱行动意志(3)"
+      ]
+    },
+    {
+      "code": "11723",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/pilgrims/11723.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "强制 - 朝圣者侍僧攻击后：在其上放置1个毁灭标记。",
+      "judgement": "攻击后放毁灭走 enemyAttacked + api.doomOn。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11723 朝圣者侍僧：攻击后在自己身上放 1 毁灭"
+      ]
+    },
+    {
+      "code": "11724",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/pilgrims/11724.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "冷漠。 / 生成 - 任意地点(尽可能为空地点)。 / 朝圣者领袖处于重整状态时，每名其他[[异教徒]]敌人得到+2战斗值，并获得猎手和无情。",
+      "judgement": "重整的领袖通过真实 forced 描述子调用 setEnemyKeywords 授予 relentless+hunter；真实引擎测试断言异教徒获得猎手后向调查员移动、领袖横置后不再授予；+2 战斗走 enemyAura；任意空地点生成走 enemyRule.spawnAnyEmpty。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11724 朝圣者领袖：任意空地点生成；重整时其他异教徒敌人 +2 战斗并获得猎手/无情",
+        "tests/tdc-p7-shared-encounters.test.mjs::11724（引擎）：重整时其他异教徒获得猎手 → 敌人阶段猎手移动；横置后不再"
+      ]
+    },
+    {
+      "code": "11725",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/star_spawn/11725.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "猎手。庞大。无情。 / 猎物 - [combat]最高者。 / 强制 - 你攻击或躲避本敌人时揭示[elder_thing]标记：治愈其1点伤害。",
+      "judgement": "标记强制 + 治愈接线；印刷「无情」走条目 enemyRule.relentless（turn.js 直接读点）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11725 怪异星之眷族：攻击/躲避它时揭示旧神标记 → 治愈 1 点伤害"
+      ]
+    },
+    {
+      "code": "11726",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/star_spawn/11726.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "猎手。无情。猎物 - [agility]最高者。 / 强制 - 本敌人首次将要被击败时：治愈其所有伤害并重整它。 / 强制 - 你攻击或躲避感染星之眷族时揭示[elder_thing]标记：受到1点恐惧。",
+      "judgement": "首次将要被击败替换 + 标记恐惧接线；印刷「无情」走条目 enemyRule.relentless。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11726 感染星之眷族：首次将要被击败 → 替换（治愈所有伤害并重整）；标记揭示受 1 恐惧"
+      ]
+    },
+    {
+      "code": "11727",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/star_spawn/11727.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "猎手。无情。猎物 - [willpower]最高者。 / 珊瑚星之眷族上有伤害时，其获得警戒和反击。 / 强制 - 你攻击或躲避本敌人时揭示[elder_thing]标记：受到1点伤害。",
+      "judgement": "「有伤害时获得警戒/反击」= 条目 enemyRule.whileDamagedKeywords: ['alert','retaliate']（第八轮条目级条件关键词读点 enemy-keyword-movement.js#enemyHasAttackKeyword：读关键词时按 damageTaken > 0 现场判定，受伤后立即生效、治疗清零立即失效，无需任何窗口同步）；「揭示 elder_thing 时受 1 伤害」走 chaosTokenRevealed + api.damage；猎手/无情/猎物来自印刷正文解析。真实用例：damageTaken 1 → alert/retaliate 为真，清零 → 为假。无近似项。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11727 珊瑚星之眷族：有伤害时获得警戒/反击（条目级条件关键词）；标记揭示受 1 伤害"
+      ]
+    },
+    {
+      "code": "11728",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/star_spawn/11728.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "冷漠。猎手。 / 猎物 - [intellect]最高者。 / 强制 - 你调查星之眷族观察者所在地点时揭示[elder_thing]标记：该敌人与您交战并立刻攻击。",
+      "judgement": "调查它所在地点时揭示旧神标记的交战/立刻攻击全部接线；「立刻攻击」走剧本攻击入口（与敌人阶段攻击同一结算口径），不是近似。冷漠/猎手/猎物来自印刷正文解析。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11728 星之眷族观察者：调查它所在地点时揭示旧神标记 → 交战并立刻攻击"
+      ]
+    },
+    {
+      "code": "11729",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/cosmic_legacy/11729.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 将深渊之眼放置入场，位于你的威胁区。每位调查员限1张。 / 你在一次技能检定中揭示的每个[cultist]和[tablet]标记，改为视为[elder_thing]标记。 / [action]：检定[willpower](3)。如果你成功，弃掉深渊之眼。",
+      "judgement": "标记转换走 tokenReveal 中断 + api.replaceChaosToken，与参考 ForcedChaosTokenChange 同口径（只影响本次检定、不改混乱袋）；摆脱行动接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11729 深渊之眼：进威胁区；cultist/tablet 改为 elderthing；成功弃卡"
+      ]
+    },
+    {
+      "code": "11730",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/cosmic_legacy/11730.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 如果场上没有[[怪物]]敌人，狡诈拟态获得涌动。否则，检定[intellect](3)。如果你失败，最近的一名[[怪物]]敌人攻击你(无论该敌人当前位于何处)。",
+      "judgement": "无怪物敌人时涌动；失败后最近怪物攻击（nearest-with-fallback 同口径，无可达敌人退回任一怪物；并列由显现者选，参考亦由显现者选）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11730 狡诈拟态：无怪物敌人时涌动；有怪物时检定失败 → 最近怪物攻击（无论位置）"
+      ]
+    },
+    {
+      "code": "11731",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/elder_mist/11731.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 将古老迷雾附属到最近的一处未附属古老迷雾地点。 / 附属地点的每位调查员[willpower]-1、[intellect]-1、[combat]-1和[agility]-1。 / 强制 - 附属地点的一位调查员成功超过难度至少2点后：弃掉古老迷雾。",
+      "judgement": "四项 -1 声明为 modifiers（audience:here），读点 modifiers.js#modifierSourceRows 的 locationAttachment 行；真实引擎测试断言同地点两名调查员四项 -1、异地点不变、移除附属恢复；附属与「成功超过 2 点后弃卡」原有读点不变。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11731 古老迷雾：附属到最近未附属地点；地点调查员成功超过 2 点后弃掉",
+        "tests/tdc-p7-shared-encounters.test.mjs::11731（引擎）：附属地点同地点调查员四项 -1、异地点不变、移除后恢复"
+      ]
+    },
+    {
+      "code": "11732",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/elder_mist/11732.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 检定[intellect]或[combat](4)。如果你失败，受到1点伤害。如果你低于难度至少3点失败，改为对你的调查员及你控制的每张有生命值[[盟友]]和[[道具]]支援各造成1点直接伤害。",
+      "judgement": "技能二选一 + 失败分支接线；≥3 直接伤害对每张符合特性的有生命支援各 1 点（与参考每张各 1 damage 同口径），资产伤害走 api.damageAsset。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11732 腐蚀浓雾：智识/战斗(4)；失败 <3 受 1 伤害，≥3 改为直接伤害调查员与每张有生命的盟友/道具"
+      ]
+    },
+    {
+      "code": "11733",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/undersea_creatures/11733.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "猎手。 / 猎物 - 线索最多者。 / 伏特鳗在敌军阶段移动时，每处完全淹没地点视为互相连接。",
+      "judgement": "完全淹没地点视为相连走既有 enemyRule.hunterTreatsFloodedConnected（turn.js#hunterStep）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11733 伏特鳗：完全淹没地点视为互相连接（enemyRule 读点）"
+      ]
+    },
+    {
+      "code": "11734",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/undersea_creatures/11734.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": true,
+      "note": "显现 - 如果场上没有敌人，梦游迁徙获得涌动。否则，检定[willpower](3)。如果你失败，你必须选择一项： / - 最近的一名敌人移动到你所在地点并立刻攻击。 / - 抽取遭遇弃牌堆中最上方的一名敌人。",
+      "judgement": "涌动/显现/失败二选一在条目内自足实现；「最近的敌人」用 entryDistance 取最近（并列由抽到本卡的调查员选择，与参考「最近的敌人」口径一致）；「抽取遭遇弃牌堆最上方的敌人」= api.takeEncounterCard + api.drawEncounter 交给真实遭遇管线。近似：drawEncounter 用 suppressSurge 抑制该敌人自身涌动在本次结算里再抽一张（参考是否二次涌动依实现口径，此处保守不二次涌动）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11734 梦游迁徙：无敌人涌动；失败二选一（最近敌人移动+攻击 / 抽遭遇弃牌堆顶敌人）"
+      ]
+    },
+    {
+      "code": "11735",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/undersea_creatures/11735.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 检定[agility](3)。如果你所在地点完全淹没，本检定难度+2。如果你失败，受到1点伤害并提高最近一处符合条件地点的淹没等级。",
+      "judgement": "难度/淹没抬升全部走 P2 淹没原语（water.level/nearestTargets/change）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11735 水下狩猎：完全淹没难度 +2；失败受 1 伤害并抬升最近可涨水地点"
+      ]
+    },
+    {
+      "code": "11736",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_flood/11736.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 如果你所在地点未淹没，致命急流获得涌动。否则，你必须选择一项： / - 检定[agility](4)以游向安全处。如果你成功，移动到一处连接地点。如果你失败，受到1点伤害和1点恐惧。 / - 检定[combat](4)以坚守阵地。如果你失败，受到1点伤害，并弃掉你控制的1张占用1个或更多槽位的支援。",
+      "judgement": "移动候选用 connections + api.canMoveTo（等价于参考 AccessibleFrom ForMovement）；涌动/失败分支接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11736 致命急流：未淹没涌动；游向安全/坚守阵地两条失败分支"
+      ]
+    },
+    {
+      "code": "11737",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_flood/11737.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "涌动。 / 显现 - 提高最近一处符合条件地点的淹没等级。",
+      "judgement": "涌动由章节 encounterDefinitions 解析印刷正文；显现抬升最近可涨水地点走淹没原语。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11737 水中之物：显现抬升最近可涨水地点的淹没等级"
+      ]
+    },
+    {
+      "code": "11738",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_flood/11738.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 将不祥寂静放置入场，位于你的威胁区。 / 作为打出一张卡牌的额外费用，你必须花费1个资源或受到1点恐惧。 / [action]：检定[agility](3)。如果你所在地点未淹没，本检定自动成功。如果你成功，弃掉不祥寂静。",
+      "judgement": "威胁区入场/额外费用（beforePlayCost 中断，二选一）/摆脱全部接线；每张不祥寂静是独立静态规则，按每张各询问一次结算（与多份静态修正叠加一致）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11738 不祥寂静：进威胁区；打出额外费用花 1 资源或受 1 恐惧；未淹没时摆脱检定自动成功"
+      ]
+    },
+    {
+      "code": "11739",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/rlyeh/11739.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 检定[intellect](X)，其中X为你所在地点的印刷隐藏值。你每低于难度1点，选择并弃掉你手牌中的1张卡牌(最多3张)。",
+      "judgement": "难度用印刷隐藏值 + 失败差值最多弃 3 张（api.discardChosen）。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11739 独眼巨人建筑：难度 = 印刷隐藏值；失败每差 1 点弃 1 张手牌（最多 3）"
+      ]
+    },
+    {
+      "code": "11740",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/rlyeh/11740.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 检定[agility](X)，其中X为你所在地点的印刷隐藏值。如果你失败，受到2点伤害。",
+      "judgement": "难度用印刷隐藏值 + 失败 2 点普通伤害。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11740 崩塌砖石：难度 = 印刷隐藏值；失败受 2 伤害"
+      ]
+    },
+    {
+      "code": "11741",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/domination/11741.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 检定[combat](3)。如果你失败，你必须受到2点恐惧，或对你所在地点一位调查员造成1点直接伤害。",
+      "judgement": "战斗 3 + 失败二选一（2 恐惧 / 同地点一位调查员 1 直接伤害）全部接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11741 克苏鲁弗坦：战斗(3)；失败二选一（2 恐惧 / 同地点调查员 1 直接伤害）"
+      ]
+    },
+    {
+      "code": "11742",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/domination/11742.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 检定[willpower](X)，其中X为你所在地点的印刷隐藏值。如果你失败，受到2点恐惧。",
+      "judgement": "意志(印刷隐藏值) + 失败 2 恐惧。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11742 压迫影响：意志(印刷隐藏值)；失败受 2 恐惧"
+      ]
+    },
+    {
+      "code": "11743",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/domination/11743.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "险境。 / 显现 - 你必须决定(选择一项)： / - 在当前密谋上放置1个毁灭标记。本效果可以导致当前密谋推进。 / - 每位调查员弃掉其手牌中的2张卡牌。 / - 每位调查员失去1次行动。",
+      "judgement": "三选一全部走既有 api；选择者为显现者、之后逐人结算，与参考「抽到者选择、逐人结算」一致。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11743 支配：三选一（密谋放毁灭 / 每人弃 2 手牌 / 每人失 1 行动）"
+      ]
+    },
+    {
+      "code": "11744",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/the_inescapable/11744.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "猎手。无情。 / 生成 - 任意连接地点(尽可能为空地点)。 / 强制 - 每轮中，混乱袋首次揭示[elder_thing]标记时：重整穷途异魔并结算其猎手关键词(其不攻击)。",
+      "judgement": "「生成 - 任意连接地点（尽可能为空地点）」改为条目级 enemyRule.spawnLocation: { kind: 'nearestEmptyConnecting' }（第七轮读点 enemies.js#spawnEnemy：排在 behavior.spawnLocation 之后、redirect 之前；优先空地点、按图距离取最近），并删除原「enemySpawn 窗口先生成再移动」能力；真实 spawnEnemy 用例断言生成到连接的空地点（另一连接被调查员占据时选空地点）。「每轮首次 elder_thing」走 chaosTokenRevealed + perRound(group) 重整 + hunterStep 移动（不攻击）。无近似项。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11744 穷途异魔：生成到连接的空地点（enemyRule.spawnLocation）；每轮首次旧神标记重整并猎手移动"
+      ]
+    },
+    {
+      "code": "11745",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/the_inescapable/11745.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": true,
+      "note": "显现 - 检定[agility](2)。胜利区每有1张仍在你身后，本检定难度+1。如果你失败且穷途异魔…… / - ……在场，其逐处地点移动到你所在地点并与你交战。 / - ……不在场，查找所有场上和场外区域，找出穷途异魔，将其抽取。将仍在你身后加入胜利区。",
+      "judgement": "难度随胜利区里「仍在你身后」份数递增；失败分「在场逐地点移动并交战」与「不在场：查找场外区域、抽取穷途异魔并加入胜利区」；场外查找覆盖场景放一边、遭遇牌库/弃牌堆、放一边敌人、移除区与胜利区（第四/五轮补齐），找到后统一走 api.drawEncounter。近似：其它尚未枚举的章节私有牌库/极少数容器不在查找范围。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11745 仍在你身后：难度随胜利区份数递增；失败时在场敌人逐地点移动并交战"
+      ]
+    },
+    {
+      "code": "11746",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/deep_ones/11746.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "强制 - 深潜者奴仆与你交战后：随机弃掉你手牌中的1张卡牌。",
+      "judgement": "交战后随机弃 1 手牌走 enemyEngaged + api.discardRandomFromHand。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11746 深潜者奴仆：与你交战后随机弃 1 张手牌"
+      ]
+    },
+    {
+      "code": "11747",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/deep_ones/11747.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "猎手。反击。 / 每名其他[[深潜者]]敌人获得无情。 / 强制 - 长老深潜者与你交战后：治愈场上每名其他[[深潜者]]敌人1点伤害。",
+      "judgement": "「每名其他深潜者敌人获得无情」= 条目 enemyRule.grantsKeywordsToTraits: { traits: ['Deep One'], keywords: ['relentless'] }（第八轮条目级关键词光环读点 enemy-keyword-movement.js#enemyHasAttackKeyword：读关键词时扫描在场敌人、按目标 flags.traits 匹配、默认不含自身；本卡在场即生效、离场立即失效，无需同步）；「交战后治愈其他深潜者 1 点伤害」走 enemyEngaged + api.healEnemy；猎手/反击由印刷正文解析。真实用例：在场时其他深潜者 relentless 真、非深潜者假、自身假；本卡移出 enemies 后恢复假。无近似项。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11747 长老深潜者：其他深潜者获得无情（条目级关键词光环）；交战后治愈其他深潜者 1 点伤害"
+      ]
+    },
+    {
+      "code": "11748",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/deep_ones/11748.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 将深潜者伏击放置入场，位于你的威胁区。每位调查员限1张。 / 强制 - 一名[[深潜者]]敌人与您交战后：该敌人攻击你。然后，弃掉深潜者伏击。",
+      "judgement": "威胁区/判重 + 深潜者交战后攻击并弃卡全部接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11748 深潜者伏击：进威胁区；深潜者交战后该敌人攻击并弃卡"
+      ]
+    },
+    {
+      "code": "11749",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/dreams/11749.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 检定[willpower](3)。如果你手牌中不超过3张卡牌，本检定难度+2。如果你失败，受到1点直接恐惧，并随机弃掉你手牌中的1张卡牌。",
+      "judgement": "难度在发起检定前按当前手牌数一次性计算（检定期间手牌不变，与参考动态修正等价）；失败 1 直接恐惧 + 随机弃 1 接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11749 痛苦幻象：手牌 ≤3 时难度 +2；失败 1 直接恐惧 + 随机弃 1"
+      ]
+    },
+    {
+      "code": "11750",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/dreams/11750.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 将引向黑暗放置入场，位于你的威胁区。每位调查员限1张。 / 你的手牌上限-3(最少为1)。 / 强制 - 你的回合结束时，如果你没有手牌：弃掉引向黑暗。",
+      "judgement": "威胁区入场/重复判重/回合结束空手弃卡全部接线；「手牌上限 -3」= threatEffect.handSizeModifier（stats.js#handSize 逐张读威胁卡）；「最少为 1」= threatEffect.handSizeMinimum: 1（第六轮新读点：取各威胁卡 minimum 最大值后 Math.max(0, minimum, 计算值)；回合结束弃到上限用同一 getHandSize 结算）。真实引擎用例：8-3=5；叠加 -20 修正压到 0 以下时钳到 1；移除 11750 后回到 0（证明下限来自声明本身）。无近似项。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11750 引向黑暗：威胁区手牌上限 -3；回合结束无手牌弃卡",
+        "tests/tdc-p7-shared-encounters.test.mjs::11750（引擎）：手牌上限 8-3=5；其它修正压到 0 以下时按 threatEffect.handSizeMinimum 钳到 1"
+      ]
+    },
+    {
+      "code": "11751",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/alien_machinery/11751.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": true,
+      "note": "猎手。 / 猎物 - 最近的控制[[神器]]支援的调查员。 / 强制 - 你击败本敌人时：将胜利区每名其他持久构造体以横置状态生成在你所在地点。",
+      "judgement": "note 标注需要章节内容把被击败的持久构造体放入胜利区，否则无来源可拉回；拉回/横置生成已接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11751 持久构造体：击败时把胜利区每名其他持久构造体在你所在地点横置生成"
+      ]
+    },
+    {
+      "code": "11752",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/alien_machinery/11752.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "显现 - 将地狱机械放置入场，位于你的威胁区。 / 你不能触发[[符文]]或[[神器]]卡牌的能力。 / [action]：检定[intellect]或[agility](4)。如果你成功，弃掉地狱机械。",
+      "judgement": "条目声明 threatEffect.cannotTriggerAbilityTraits（保留 flags 兼容数据），读点 ability-rules.js#traitTriggerBlocked（action/free/reaction 统一拒绝，forced 不受影响）；真实引擎测试断言 Glyph 卡 [action] 被禁、无特性卡不受影响、移出威胁区恢复。",
+      "evidence": [
+        "tests/tdc-p7-shared-encounters.test.mjs::11752 地狱机械：进威胁区；智识/敏捷(4)成功弃卡",
+        "tests/tdc-p7-shared-encounters.test.mjs::11752（引擎）：带 Glyph/Artifact 特性的卡能力被禁、无特性卡不受影响、移出威胁区恢复"
+      ]
+    },
+    {
+      "code": "11753a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11753a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。使用(8发现)。 / 强制 - 你揭示一处地点或将一处地点放置入场时：从没有比家更好的地方上移除1个发现。 / 强制 - 游戏结束时，如果没有比家更好的地方上有不超过1[per_investigator]个发现：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "使用(8 发现)/揭示或放置地点移除发现走既有窗口 + cost.uses；「游戏结束时剩余发现 ≤1×人数则 +1 进度」走引擎卡级 gameEnds 窗口（hub.endCampaign 派发，forced 自动结算），真实 endCampaign 用例断言 +1 一次、重复收尾去重。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11753a 未完成面：揭示/放置地点时移除 1 个发现（cost.uses = 1）",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：8 张任务在 endCampaign 的 gameEnds 窗口按印刷判定写入 tdcTask +1，重复收尾按 receipt 去重"
+      ]
+    },
+    {
+      "code": "11753b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11753b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": true,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 你在你的回合中可以额外进行一次行动，该行动仅可用于移动。",
+      "judgement": "actions +1 用 modifiers 的 actions 读点接线（与 10700 同一写法）；「仅可用于移动」的行动类型限制无引擎读点，印刷限制只写在 flags.task.extraActionLimit 与 flags.controlBonus.extraAction（供界面/审计/未来读点使用），因此这 1 次额外行动目前也可被普通行动消费。接口需求见 engine-needs §7。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11753b 完成面：额外一次行动（actions +1，仅移动为印刷限制）"
+      ]
+    },
+    {
+      "code": "11754a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11754a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。使用(0征兆)。 / [reaction]任意地点揭示[elder_sign]标记后：在信仰之行上放置1个征兆。 / 强制 - 游戏结束时，如果信仰之行上有超过1[per_investigator]个征兆：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "征兆计数/放置走 chaosTokenRevealed + api.placeUse；「游戏结束时征兆 >1×人数则 +1 进度」走引擎卡级 gameEnds 窗口（forced，hub.endCampaign 派发），真实 endCampaign 用例覆盖。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11754a 未完成面：任意地点揭示 elder_sign 后放置 1 个征兆",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：8 张任务在 endCampaign 的 gameEnds 窗口按印刷判定写入 tdcTask +1，重复收尾按 receipt 去重"
+      ]
+    },
+    {
+      "code": "11754b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11754b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 你得到+1[willpower]。 / [reaction]任意地点揭示[elder_sign]标记后：治愈该地点一位调查员的1点恐惧。",
+      "judgement": "elder_sign 揭示窗口由 chaosTokenRevealed 提供（不限地点，与印刷一致）；同地点多人由本卡控制者选人（与参考同口径）；+1 意志走 modifiers。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11754b 完成面：+1 意志；揭示 elder_sign 后治愈该地点调查员 1 点恐惧"
+      ]
+    },
+    {
+      "code": "11755a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11755a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。 / 强制 - 你受到1点或更多伤害时：也在坚守底线上放置1点伤害。 / 强制 - 游戏结束时，如果本卡牌上的伤害数量等于或超过你的生命值上限：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "受伤时走 harmAssigned + api.placeUse 在卡上放伤害（卡面无生命值）；「游戏结束时伤害 ≥ 生命上限则 +1 进度」走 gameEnds 窗口，resolve 用 api.maxHealth 判定，真实 endCampaign 用例覆盖。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11755a 未完成面：受到伤害时在本卡放 1 点伤害（useTokens 计数）",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：8 张任务在 endCampaign 的 gameEnds 窗口按印刷判定写入 tdcTask +1，重复收尾按 receipt 去重"
+      ]
+    },
+    {
+      "code": "11755b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11755b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 你得到+1[combat]和生命值上限+2。",
+      "judgement": "note 声明「无近似项」；+1 战斗/生命上限 +2 均走 stats 修正管线。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11755b 完成面：+1 战斗、生命上限 +2（修正数值）"
+      ]
+    },
+    {
+      "code": "11756a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11756a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": true,
+      "note": "永久。 / [reaction]你获得1个或更多资源时：将其中1个资源放在好钱上。 / 强制 - 游戏结束时，如果好钱上有5个或更多资源：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "「获得 1+ 资源后放 1 个到本卡」走 resourcesGained 窗口 + api.placeResourceOnCard（2026-11-20 落地），真实 applyMove 用例（02140 获得 2 资源）断言卡上 +1/资源池净 +1；「游戏结束时卡上 ≥5 则 +1 进度」走 gameEnds 窗口。近似：印刷是 [reaction]（可选），引擎 resourcesGained 事务窗口目前只允许 forced 安全消费（可选 reaction 会触发「未消费的选择恢复凭据」），条目写成 forced 自动放置，可选性差异是本卡唯一近似。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11756a（引擎）：resourcesGained 窗口自动放 1 个资源到卡上（forced），并获得时按卡上资源判定结局进度",
+        "tests/tdc-p7-shared-assets.test.mjs::11756a（引擎）：resourcesGained 窗口自动放 1 个资源到卡上（forced），并获得时按卡上资源判定结局进度"
+      ]
+    },
+    {
+      "code": "11756b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11756b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 你以5个额外资源开始游戏。",
+      "judgement": "note 声明「无近似项」；开局 +5 资源走条目级 startingResources（setup.js 永久卡读点）。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11756b 完成面：开局 +5 资源（条目级 startingResources）"
+      ]
+    },
+    {
+      "code": "11757a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11757a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。使用(4机会)。 / 强制 - 你低于难度至少2点进行技能检定失败后：从证明你的价值上移除1个机会。 / 强制 - 游戏结束时，如果证明你的价值上有1个或更多机会：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "失败差值 ≥2 的计时走 testEnds + failedBy（+cost.uses）；「游戏结束时仍有 ≥1 机会则 +1 进度」条件不单调，改由 gameEnds 窗口做最终判定（forced，receipt=taskEnd-proveYourWorth 去重），真实 endCampaign 用例覆盖。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11757a 未完成面：低于难度 2 点失败后移除 1 个机会（失败差值口径）",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：8 张任务在 endCampaign 的 gameEnds 窗口按印刷判定写入 tdcTask +1，重复收尾按 receipt 去重",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：条件不满足不写入；条件在收尾后改变也只在窗口内判定一次"
+      ]
+    },
+    {
+      "code": "11757b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11757b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 使用(3机会)。 / [reaction]你所在地点的一次技能检定中揭示非[auto_fail]标记时，花费1个机会：取消该标记。",
+      "judgement": "「取消该标记」走 tokenEffectWouldResolve 反应窗口：criteria 要求非 autofail、同地点、本次检定且机会数 > 0；cost { uses: 1 }；resolve 设置 context.cancelled=true 后 tests.js 跳过该标记效果并计入已揭示（与返袋重抽分离）。第八轮引擎修好取消分支「取消后再抽标记」后已补端到端用例：单标记袋 ['-2'] 取消后不抛错、-2 不结算（智识 3 vs 未取消的 1）、autofail 不出现在候选、uses 3→2。符号与数值标记统一处理。无近似项。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11757b 完成面：花费 1 个机会取消本次检定的标记（tokenEffectWouldResolve + context.cancelled）",
+        "tests/tdc-p7-shared-assets.test.mjs::11757b（引擎）：tokenEffectWouldResolve 窗口按 criteria/cost 接线（autofail/异地点不可用，执行后花 1 机会并 cancelled）",
+        "tests/tdc-p7-shared-assets.test.mjs::11757b（引擎端到端）：单标记袋取消后不抛错、标记效果不结算、uses 3→2；autofail 不可取消"
+      ]
+    },
+    {
+      "code": "11758a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11758a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。使用(5义务)。 / [reaction]你治愈一位调查员或一张[[盟友]]支援的伤害/恐惧后：从不伤害他人上移除1个义务。 / 强制 - 游戏结束时，如果不伤害他人上没有义务：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "治疗反应走 damageHealed/horrorHealed + cost.uses（盟友按 Ally 特性判定）；「游戏结束时义务归零则 +1 进度」走 gameEnds 窗口，真实 endCampaign 用例覆盖。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11758a 未完成面：治愈调查员或盟友支援后移除 1 个义务（盟友特性判定）",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：8 张任务在 endCampaign 的 gameEnds 窗口按印刷判定写入 tdcTask +1，重复收尾按 receipt 去重"
+      ]
+    },
+    {
+      "code": "11758b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11758b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 你得到+1[agility]。 / [reaction]你治愈一位调查员或一张[[盟友]]支援的伤害/恐惧后，横置不伤害他人：获得1个资源。",
+      "judgement": "note 声明「无近似项」；横置获资源与治疗反应均接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11758b 完成面：横置获得 1 资源；失败/无目标时不触发"
+      ]
+    },
+    {
+      "code": "11759a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11759a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。 / 强制 - 你受到1点或更多恐惧时：也在毁灭之梦上放置1点恐惧。 / 强制 - 游戏结束时，如果本卡牌上的恐惧数量等于或超过你的理智值上限：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "受到恐惧时走 harmAssigned + api.placeUse 在卡上放恐惧；「游戏结束时恐惧 ≥ 理智上限则 +1 进度」走 gameEnds 窗口，resolve 用 api.maxSanity 判定，真实 endCampaign 用例覆盖。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11759a 未完成面：受到恐惧时在本卡放 1 点恐惧（useTokens 计数）",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：8 张任务在 endCampaign 的 gameEnds 窗口按印刷判定写入 tdcTask +1，重复收尾按 receipt 去重"
+      ]
+    },
+    {
+      "code": "11759b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11759b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 你得到1个额外法术槽位和理智值上限+2。",
+      "judgement": "note 声明「无近似项」；额外法术槽位/理智上限 +2 走修正管线。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11759b 完成面：1 个额外法术槽位与理智上限 +2"
+      ]
+    },
+    {
+      "code": "11760a",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11760a.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。使用(5痴迷)。 / 强制 - 你所在地点最后一个剩余线索被发现后：从探究深渊上移除1个痴迷。 / 强制 - 游戏结束时，如果探究深渊上没有痴迷：在剧本日志中，本任务下标记1点进度。",
+      "judgement": "最后线索判定走 clueDiscovered + context.lastClue + cost.uses；「游戏结束时痴迷归零则 +1 进度」走 gameEnds 窗口，真实 endCampaign 用例覆盖。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11760a 未完成面：本地点最后一个线索被发现后移除 1 个痴迷",
+        "tests/tdc-p7-shared-assets.test.mjs::任务结局进度（引擎）：8 张任务在 endCampaign 的 gameEnds 窗口按印刷判定写入 tdcTask +1，重复收尾按 receipt 去重"
+      ]
+    },
+    {
+      "code": "11760b",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tasks/11760b.js",
+      "kind": "task",
+      "implemented": true,
+      "approximation": false,
+      "note": "永久。除非本任务已完成，否则其以弱点面朝上进场。 / 你得到+1[intellect]。 / [reaction]你所在地点最后一个线索被发现后，横置探究深渊：抽取1张卡牌。",
+      "judgement": "note 声明「无近似项」；最后线索反应与 +1 智力均接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11760b 完成面：+1 智力；发现本地点最后一个线索后横置抽 1 张牌"
+      ]
+    },
+    {
+      "code": "11761",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_expedition/11761.js",
+      "kind": "expedition",
+      "implemented": true,
+      "approximation": true,
+      "note": "使用(3补给)。 / [action]花费1个补给：治愈你所在地点一位调查员的1点伤害。 / [fast]将远征装备从游戏中移除：将你所在地点或一处连接地点一名非[[精英]]敌人向任意方向移动一次。",
+      "judgement": "①治疗/移出游戏移敌/任意方向移动一步全部接线（引擎无方向概念，沿连接移动一步等价）；②「使用(3 补给)」的发放初始化仍需章节照抄条目 uses（giveAsset 不复制 uses，内容侧集成项）。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11761 远征装备：花费 1 补给治愈同地点 1 点伤害；移出游戏移动非精英敌人一次"
+      ]
+    },
+    {
+      "code": "11762",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_expedition/11762.js",
+      "kind": "expedition",
+      "implemented": true,
+      "approximation": false,
+      "note": "使用(3补给)。 / [action]花费1个补给：治愈你所在地点一位调查员的1点恐惧。 / [reaction]你抽取一张非弱点[[力量]]或[[恐怖]]诡计时，将鸦片酊从游戏中移除：取消该诡计的显现效果并弃掉它。",
+      "judgement": "取消走 treachery 窗口 context.cancelled（与 05014/05259 同一取消口径），取消后由引擎弃进遭遇弃牌堆；Power/Terror 按 cards-data 特性判定。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11762 鸦片酊：花费 1 补给治愈 1 点恐惧；取消力量/恐怖诡计的显现并移出游戏"
+      ]
+    },
+    {
+      "code": "11763",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_expedition/11763.js",
+      "kind": "expedition",
+      "implemented": true,
+      "approximation": false,
+      "note": "使用(4秘密)。 / [fast]在一张[[符文]]或[[拉莱耶]]卡牌上进行技能检定期间，横置外星石板并花费1个秘密：进行本次检定的调查员技能值+2。",
+      "judgement": "「检定期间」用 reaction + trigger test.beforeCommit（检定开始、投入前）+ duringOwnSkillTest；成本与 +2 待决加值接线；真实引擎测试断言窗口可用、横置+花秘密、pendingBonus=2、非符文来源不触发。发放初始化为内容侧集成项。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11763 外星石板：处于检定期间（test.beforeCommit）时可 +2 待决加值",
+        "tests/tdc-p7-shared-assets.test.mjs::11763（引擎）：检定期间（test.beforeCommit）真实窗口可用，横置+花 1 秘密给本次检定 +2"
+      ]
+    },
+    {
+      "code": "11764",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_expedition/11764.js",
+      "kind": "expedition",
+      "implemented": true,
+      "approximation": false,
+      "note": "为结算卡牌效果，你所在地点完全淹没时，你可以视其为部分淹没。 / 强制 - 任意数量伤害将要被放置在你身上时：将其中1点伤害放置在潜水服上。",
+      "judgement": "两条款都走引擎声明读点：① 伤害改道 = assetRule.redirectOneDamageToSelf（enemies.js#applyHarm，每次结算至多 1 点、直接伤害适用），真实用例断言 2 点伤害 → 潜水服 1/调查员 1、无潜水服时不改道；②「完全淹没视同部分淹没」= assetRule.effectiveFloodLevelCap: 1（flood.js#effectiveFloodLevel 读控制者资产，2 → 1；api.mechanics.water.effectiveLevel 同源），真实用例断言有潜水服时 2→1、无潜水服时 2、实际淹没等级不变。无近似项（发放时 uses 初始化属内容侧集成项）。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11764 潜水服（引擎）：受到伤害时引擎把 1 点改道到潜水服（assetRule 读点），其余照常由调查员承受",
+        "tests/tdc-p7-shared-assets.test.mjs::11764 潜水服（引擎）：受到伤害时引擎把 1 点改道到潜水服（assetRule 读点），其余照常由调查员承受",
+        "tests/tdc-p7-shared-assets.test.mjs::11764 潜水服（引擎）：有效淹没等级上限 1——完全淹没视为部分淹没（无潜水服不生效）"
+      ]
+    },
+    {
+      "code": "11765",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_expedition/11765.js",
+      "kind": "expedition",
+      "implemented": true,
+      "approximation": false,
+      "note": "你得到+1[agility]。 / [fast]如果你所在地点没有处于重整状态的敌人，横置露比·斯坦迪什：移动到一处连接地点。",
+      "judgement": "[fast] 移动写成 0 行动能力（cost.action:false，不引发借机攻击）；「没有重整敌人」criteria 与「连接地点」移动接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11765 露比·斯坦迪什：同地点无重整敌人时横置移动到连接地点"
+      ]
+    },
+    {
+      "code": "11766",
+      "file": "src/cards/encounter-entries/theDrownedCity/_shared/tdc_expedition/11766.js",
+      "kind": "expedition",
+      "implemented": true,
+      "approximation": false,
+      "note": "你得到+1[intellect]。 / 如果你所在地点没有线索，每轮中，你可以忽略对你进行的首次趁乱攻击。",
+      "judgement": "首次趁乱攻击忽略走 opportunityAttack + context.firstThisRound + cancelCurrentAttack；+1 智力接线。",
+      "evidence": [
+        "tests/tdc-p7-shared-assets.test.mjs::11766 安迪·范·诺特维克：本轮首次趁乱攻击可被忽略（需要按轮记账）"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 54,
+    "implemented": 54,
+    "approximation": 6,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

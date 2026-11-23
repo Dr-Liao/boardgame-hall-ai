@@ -1,0 +1,15 @@
+对比基线：..\..\artifacts\migration\tdc\replay-before-recovered.json（规则 n6.0，13 局）
+  ✔ notz-gathering-hub-victory-r1        65 步  839399eeffd9
+  ✔ notz-gathering-hub-victory-r2        64 步  5f6f2d789085
+  ✔ notz-gathering-defeat                27 步  542a4959369c
+  ✔ notz-gathering-resign                68 步  863b9d27fb7f
+  ✔ notz-midnight-masks                 218 步  da899a7eca9b
+  ✔ notz-midnight-masks-only             80 步  f9a5b952a96c
+  ✔ notz-gathering-pending-choice        13 步  69383fa86018
+  ✔ carcosa-curtain-call-hub             70 步  b9eb61a7e19a
+  ✔ carcosa-curtain-call-only            30 步  208f0cf33d0c
+  ✔ dunwich-extracurricular-hub          90 步  fd7773b07967
+  ✔ tfa-untamed-wilds-hub                70 步  b1a14fdcc5a3
+  ✔ tfa-untamed-wilds-only               30 步  a7c4be333f99
+  ✔ notz-strict-random-3p                80 步  5e022837a617
+✔ 与基线逐条一致（行为零变化）

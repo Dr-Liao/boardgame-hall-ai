@@ -1,0 +1,414 @@
+{
+  "chapterId": "theApiary",
+  "generatedBy": "teammate round-2 (scenario-beta)",
+  "generatedAt": "2026-11-20",
+  "entries": [
+    {
+      "code": "11554",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11554.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：阈值 doom=12；正面无强制。背面在 behavior.agendaReveal：在每处无胜利 X 的地点放线索直到线索值，并把放一边的奇丑混种与遭遇弃牌堆洗到遭遇牌库底。",
+      "evidence": [
+        "P7 theApiary 议题：1 背面放线索并把奇丑混种洗入牌库底；2 正面毁灭生成敌人；2 背面击败全场"
+      ]
+    },
+    {
+      "code": "11555",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11555.js",
+      "kind": "agenda",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：阈值 doom=6。正面强制在 behavior.doomPlaced（没有非精英敌人时从遭遇牌库顶翻到一名敌人生成）；背面在 behavior.agendaReveal（每位未撤退调查员被击败）。",
+      "evidence": [
+        "P7 theApiary 议题：1 背面放线索并把奇丑混种洗入牌库底；2 正面毁灭生成敌人；2 背面击败全场"
+      ]
+    },
+    {
+      "code": "11556",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11556.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "行为在 behavior.actions「apiaryDiscardForLocations」（共同花费线索，每 1 个线索从遭遇牌库顶弃 5 张/单人 10 张，并抽取弃掉的地点）、checkObjectives（轮末每位未击败调查员都在[[圣所]]地点且团队线索 ≥ 2/人时支付并推进幕 1）、actReveal（背面按所在圣所进入失落的朝圣者/蜂巢思维幕间）。",
+      "evidence": [
+        "P7 theApiary 幕 1 目标与行动：全队圣所轮末支付 2/人线索推进；弃线索换遭遇牌库顶地点显现",
+        "P7 theApiary 幕 1 背面·西向幕间：入口翻危险出口、异教徒叠到营地下、玛莉亚与穷途异魔入场"
+      ]
+    },
+    {
+      "code": "11557",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11557.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "行为在 behavior.actions「apiaryParleyCultist」（谈判：成功超出难度 n 点 → 让 n 名**不同**的所在地点[[异教徒]]敌人各移动一次，读 api.test 的 successBy/value 与 api.moveEnemy）、checkObjectives（轮末异教徒卡牌合计 ≥5 必须推进）、actReveal（背面按幕下异教徒 ≥3 张进入结局 1，否则结局 2）。敌军阶段结束的强制（每名[[异教徒]]每与一名[[偷渡者]]同地点受到 1 点伤害）在 behavior.enemyPhaseEnd（引擎既有读点 turn.js#resolveEnemyPhase、api.damageEnemy）。「每名[[异教徒]]敌人获得胜利 0 和冷漠」由 behavior.enemySpawned（enemies.js/turn-flow.js 既有生成后钩子）与 behavior.phaseBegan（阶段开始补写在场敌人）同步到实体：当前幕为 11557 时 enemy.aloof 置为 true、印刷胜利 > 0 的置为 0。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 幕 2 西向：异教徒卡牌 ≥5 轮末必须推进 → 幕下 ≥3 张进入结局 1，否则结局 2",
+        "P7 theApiary 敌军阶段结束：幕 2 西向每名异教徒按同地点偷渡者数量受伤",
+        "P7 theApiary 失落的朝圣者谈判：成功超出 n 点让 n 名不同异教徒各移动一次",
+        "P7 theApiary 11557 失落的朝圣者：[[异教徒]]敌人获得胜利 0 与冷漠（已在场/后续生成）"
+      ]
+    },
+    {
+      "code": "11558",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11558.js",
+      "kind": "act",
+      "implemented": true,
+      "approximation": false,
+      "note": "行为在 behavior.actions「apiaryCluesForDamage」、roundEnded（掷币旋转中央腔室）、checkObjectives（主母被击败立刻推进）、actReveal（背面 → 结局 3）。",
+      "evidence": [
+        "P7 theApiary 幕 2 东向：主母被击败立刻推进 → 结局 3",
+        "P7 theApiary 中央腔室：初始面朝酸性体腔，顺时针 → 攫噬长廊，逆时针转回，连接随面朝更新"
+      ]
+    },
+    {
+      "code": "11559",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11559.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：养育场入口·引诱之光（shroud 1 / 1 线每个人；双面，背面 = 11559b 危险出口）。规则在 behavior：actions「apiaryEntranceFast」（[fast] 每轮一次，离入口最远地点放线索直到线索值）、「apiaryEntranceShuffleLocations」（[action] 共同花费 1[per_investigator] 线索：把遭遇弃牌堆中的每处地点洗入遭遇牌库底 10 张，复用既有 shuffleIntoBottom 助手）；[action] 撤退由定义 START_LOCATION.resign = true + 引擎既有 resign 行动结算。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 符号连接：入口 6 条、环位符号链、中央腔室动态面朝且全部对称",
+        "P7 theApiary 幕 1 背面·西向幕间：入口翻危险出口、异教徒叠到营地下、玛莉亚与穷途异魔入场",
+        "P7 theApiary 11559 引诱之光：[action] 共同花费线索把遭遇弃牌堆中的地点洗入牌库底 10 张"
+      ]
+    },
+    {
+      "code": "11559b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11559b.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：养育场入口·危险出口（双面卡背面）。已接线：behavior.spawnLocation（引擎既有生成落点钩子：[[偷渡者]]敌人的落点改为养育场入口）、behavior.actions「apiaryPutCultistUnder」（[action] 共同花费 1[per_investigator] 线索：把本地点一张[[异教徒]]支援或敌人放到本场景下方，api.choice 选择目标）、幕间翻面在 behavior.act1Back；[action] 撤退由定义 START_LOCATION.resign = true + 引擎既有 resign 行动结算。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 幕 1 背面·西向幕间：入口翻危险出口、异教徒叠到营地下、玛莉亚与穷途异魔入场",
+        "P7 theApiary 11559b 危险出口：[[偷渡者]]敌人生成到入口；[action] 把异教徒支援/敌人放到场景下方"
+      ]
+    },
+    {
+      "code": "11560",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11560.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。血肉道路·东侧洞穴（shroud 2 / 1 线每个人）",
+      "evidence": [
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致",
+        "P7 theApiary 符号连接：入口 6 条、环位符号链、中央腔室动态面朝且全部对称"
+      ]
+    },
+    {
+      "code": "11561",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11561.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。血肉道路[tdc_rune_r]·西侧洞穴（victory 1；[action] 发现符文 [R]「时间」）",
+      "evidence": [
+        "P7 theApiary 剧情资产与符文：古代遗物 → S，隐藏秘库 → U，符文去重",
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致"
+      ]
+    },
+    {
+      "code": "11562",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11562.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。增生原野（[action] 意志(8) 控制放一边的骇人「面具」；显现时把隐藏秘库一同放置入场）",
+      "evidence": [
+        "P7 theApiary 地点显现效果：增生原野带出隐藏秘库、翻涌裂隙生成带鳞寄生虫"
+      ]
+    },
+    {
+      "code": "11563",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11563.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。翻涌裂隙（显现时生成放一边的带鳞寄生虫；[reaction] 回合开始移动到任意已揭示地点）",
+      "evidence": [
+        "P7 theApiary 地点显现效果：增生原野带出隐藏秘库、翻涌裂隙生成带鳞寄生虫"
+      ]
+    },
+    {
+      "code": "11564",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11564.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。腐化秘库[tdc_rune_q]（victory 1；[action][action] 发现符文 [Q]「手」）",
+      "evidence": [
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致",
+        "P7 theApiary 剧情资产与符文：古代遗物 → S，隐藏秘库 → U，符文去重"
+      ]
+    },
+    {
+      "code": "11565",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11565.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。荧光通道（显现时把朝圣者组与弃牌堆洗回牌库、繁殖地/腐化秘库洗入牌库底 10；[action] 受到 1 伤害在最远地点放线索）",
+      "evidence": [
+        "P7 theApiary 地点显现：荧光通道把繁殖地/腐化秘库洗入牌库底 10，并洗入朝圣者组"
+      ]
+    },
+    {
+      "code": "11566",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11566.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。繁殖地（显现时把弃牌堆洗回牌库、迷失营地/翻涌裂隙洗入牌库底 10）",
+      "evidence": [
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致"
+      ]
+    },
+    {
+      "code": "11567",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11567.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。迷失营地（victory 1；[action] 抽取营地底下最上方卡牌）",
+      "evidence": [
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致"
+      ]
+    },
+    {
+      "code": "11568",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11568.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：你所在地点一名[[异教徒]]敌人将要被放置伤害时，改为将其放置在玛莉亚·里维拉上；[reaction] 一名[[异教徒]]敌人将要被放置毁灭标记时，横置玛莉亚：改为将其作为伤害放置在玛莉亚·里维拉上；强制 - 如果玛莉亚被击败：将她加入胜利区。已接线：伤害转嫁由 storyAssetRule.redirectEnemyDamage = { traits: ['Cultist'] }（引擎既有 story-asset-rules.js → enemies.js 伤害改道读点）自动处理；毁灭转嫁为 reaction 描述子 trigger 'doomPlaced'（引擎既有窗口）+ cost exhaust + api.removeDoomFromCard + api.damageControlledAsset；被击败加入胜利区在 behavior.assetLeftPlay。幕间「选一位调查员控制玛莉亚」在 behavior.act1Back。全部子句已接线（成功结算按强制、无询问）。",
+      "evidence": [
+        "P7 theApiary 11568 玛莉亚·里维拉：异教徒敌人伤害改道 / 毁灭转嫁为伤害（真实引擎读点）",
+        "P7 theApiary 幕 1 背面·西向幕间：入口翻危险出口、异教徒叠到营地下、玛莉亚与穷途异魔入场"
+      ]
+    },
+    {
+      "code": "11569",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11569.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。攫噬长廊（显现时把弃牌堆洗回牌库、饥渴长廊/腐化秘库洗入牌库底 10；[action] 受到 1 恐惧在最远地点放线索）",
+      "evidence": [
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致"
+      ]
+    },
+    {
+      "code": "11570",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11570.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。饥渴长廊（显现时把弃牌堆洗回牌库、酸性体腔/翻涌裂隙洗入牌库底 10）",
+      "evidence": [
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致"
+      ]
+    },
+    {
+      "code": "11571",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11571.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。印刷：victory 1；作为从酸性体腔移动到养育场入口的额外费用，你必须受到 1 点伤害。已接线：locationRule.movementExtraCost（引擎 movement.js#moveAfterCosts 读点；从本地点移动到 11559 成功后受 1 点伤害，从其他地点出发不收费）。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11571 酸性体腔：移动到养育场入口额外受 1 点伤害（其他出发地不收费）",
+        "P7 theApiary 地点从遭遇牌库显现：全部入场后从入口可达、网格与遮挡一致"
+      ]
+    },
+    {
+      "code": "11572",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11572.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点从遭遇牌库进入）：显现由 behavior.applyRevelation 结算（放入场地 + 该地点显现效果）。中央腔室（与面朝环位相连；回合结束若在本地点：敏捷(1) 失败则移动到连接地点或主母攻击）",
+      "evidence": [
+        "P7 theApiary 中央腔室：初始面朝酸性体腔，顺时针 → 攫噬长廊，逆时针转回，连接随面朝更新"
+      ]
+    },
+    {
+      "code": "11573",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11573.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：巨大、无情；生命 8/人；另一名[[偷渡者]]敌人被击败时把伤害移到主母上（有毁灭则洗回遭遇牌库）。行为在 behavior.spawnEnemy（生命 8/人）、enemyDefeated / relocateStowawayDamageToMother、checkObjectives（被击败 → 推进蜂巢思维幕，记 apiaryMotherDefeated）。",
+      "evidence": [
+        "P7 theApiary 敌人：主母生命 8/人、偷渡者伤害转嫁；带鳞寄生虫被击败 → 符文 T + 胜利区",
+        "P7 theApiary 幕 2 东向：主母被击败立刻推进 → 结局 3"
+      ]
+    },
+    {
+      "code": "11574",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11574.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：猎手、反击；强制 - 你使用一张[[武器]]支援攻击本敌人后：在该支援上放置 1 个毁灭标记。已接线：forced 描述子 trigger 'enemyDamaged'（引擎既有窗口：combat.js 普通攻击路径与 enemies.js#damageEnemy 都在伤害写入后派发，context.source = 武器支援实例 id）→ api.placeDoomOnCard(武器, 1)。行为：data-type + behavior.spawnEnemy（议程 1 背面洗入遭遇牌库）。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11574 奇丑混种：用[[武器]]支援攻击它后，在该支援上放 1 个毁灭标记（真实 damageEnemy 窗口）",
+        "P7 theApiary 议题：1 背面放线索并把奇丑混种洗入牌库底；2 正面毁灭生成敌人；2 背面击败全场"
+      ]
+    },
+    {
+      "code": "11575",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11575.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：冷漠、猎手；猎物 = 敏捷最低者；强制 - 本地点一张卡牌被放置毁灭标记时：重整养育场看守，其本轮失去冷漠，若与一位调查员交战则该敌人立刻攻击。已接线：触发在章节 behavior.doomPlaced（引擎既有 act-agenda.js#placeDoomOnCard 读点，context { target, amount }；目标卡的地点 = 看守所在地点），结算走 api.readyEnemy + api.setEnemyKeywords(['aloof'], { enabled:false, throughRound:state.round }) + api.attack；猎物 = 敏捷最低者由 preyRank/enemyRule 数据与引擎猎物读点处理。行为：data-type（遭遇牌库 ×3）。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11575 养育场看守：本地点卡牌放置毁灭 → 重整 / 失去冷漠 / 交战立刻攻击（doomPlaced 钩子）",
+        "P7 theApiary 单卡条目：34 个文件、code = 文件名、身份真实且注册唯一 / 显现接线"
+      ]
+    },
+    {
+      "code": "11576",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11576.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：显现 - 将本卡牌附属到你所在地点。强制 - 你离开附属地点时：检定敏捷(4) 或战力(4)。如果你失败且检定了敏捷：弃掉你控制的一张支援并受到 1 点伤害。如果你失败且检定了战力：受到 2 点直接伤害。弃掉饥饿的墙壁。已接线：treacheryRule.onLeave（引擎 movement.js 离开宿主地点窗口：requestChoice 选技能 → 检定 → 失败结算 → 弃置附属；移动不取消）；敏捷分支「弃掉你控制的一张支援」经 onLeave.onFail 的 api.choice 让玩家选择具体支援后弃置。成功后无惩罚、诡计仍按 discardOnResolve 弃置（与印刷一致）。卡面其余文本（附属到地点）由显现流程 / 章节 attachEncounterToLocation 读取，本条目只声明离场规则。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11576 饥饿的墙壁：离开宿主地点检定；失败按技能结算并弃置诡计，成功无惩罚",
+        "P7 theApiary 单卡条目：34 个文件、code = 文件名、身份真实且注册唯一 / 显现接线"
+      ]
+    },
+    {
+      "code": "11577",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11577.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：显现 - 检定意志(X)，X = 你所在地点的隐藏值。如果你失败，受到 1 点伤害，并从遭遇牌库顶弃掉卡牌，直到弃掉一名[[偷渡者]]敌人，将其抽取；将以此效果弃掉的每处地点混洗回遭遇牌库。已接线：encounterResolve 发起 api.test（难度 = 地点隐藏值）；失败分支 api.damage(1) + api.discardEncounterTop 弃到偷渡者敌人 + api.takeEncounterCard 取出 + api.spawnEngaged 生成（抽取）+ api.shuffleIntoEncounterDeck 把弃掉的地点洗回（其余牌留在遭遇弃牌堆）。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11577 危险的好奇心：失败受 1 伤害、弃到偷渡者敌人并抽取、弃掉的地点洗回遭遇牌库",
+        "P7 theApiary 单卡条目：34 个文件、code = 文件名、身份真实且注册唯一 / 显现接线"
+      ]
+    },
+    {
+      "code": "11578",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11578.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：涌动；显现 - 在最近的一名其上没有毁灭标记的非[[精英]]敌人上放 1 毁灭。行为在 behavior.events.apiaryDoomNearestEnemy（下方 encounterResolve 调用）。",
+      "evidence": [
+        "P7 theApiary 外星虫卵：最近的无毁灭非精英敌人被放置 1 个毁灭标记"
+      ]
+    },
+    {
+      "code": "11579",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11579.js",
+      "kind": "location",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type：隐藏秘库[tdc_rune_u]（victory 1）。显现：放入场地 + behavior.applyRevelation（进场后从遭遇牌库与弃牌堆找一名敌人生成在此）；[reaction] 成功躲避且超出难度 2 点 → 翻面结算 11579b（events.apiaryFlipHiddenVault）。",
+      "evidence": [
+        "P7 theApiary 地点显现效果：增生原野带出隐藏秘库、翻涌裂隙生成带鳞寄生虫"
+      ]
+    },
+    {
+      "code": "11579b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11579b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（地点背面故事）：发现符文 [U]「女儿们」，然后把隐藏秘库翻回地点面且不能再翻面。行为在 behavior.flipHiddenVault / events.apiaryFlipHiddenVault。",
+      "evidence": [
+        "P7 theApiary 剧情资产与符文：古代遗物 → S，隐藏秘库 → U，符文去重"
+      ]
+    },
+    {
+      "code": "11580",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11580.js",
+      "kind": "enemy",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：反击；生命 1/人；被击败时翻面结算 11580b；将要离场时放一边场外。行为在 behavior.flipSquamousParasite（被击败 → 记录符文 [T]「空气」+ 胜利区；离场 → 放一边）与 enemyLeftPlay（非击败离场：discarded/setAside/removed → 撤销引擎默认去向并统一放入章节放一边记录；与既有 enemyDiscarded 择一消费，本章只实现 enemyLeftPlay）。",
+      "evidence": [
+        "P7 theApiary enemyLeftPlay：带鳞寄生虫非击败离场（弃牌 / 移出游戏）放一边场外",
+        "P7 theApiary 敌人：主母生命 8/人、偷渡者伤害转嫁；带鳞寄生虫被击败 → 符文 T + 胜利区"
+      ]
+    },
+    {
+      "code": "11580b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11580b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（敌人背面故事）：被击败翻面后把本卡加入胜利区并记录符文 [T]「空气」。行为在 behavior.flipSquamousParasite；敌人本体的移出由引擎既有 enemyDefeated / enemyLeftPlay 流程负责（被击败走击败流程、非击败离场由 11580 enemyLeftPlay 统一放一边），章节层只在故事面结算符文与胜利区。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary enemyLeftPlay：带鳞寄生虫非击败离场（弃牌 / 移出游戏）放一边场外",
+        "P7 theApiary 敌人：主母生命 8/人、偷渡者伤害转嫁；带鳞寄生虫被击败 → 符文 T + 胜利区"
+      ]
+    },
+    {
+      "code": "11581",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11581.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：将要离场时放一边，位于场外；强制：你受到 1 点或更多伤害后，对古代遗物造成 1 点伤害；[reaction] 你控制它结束游戏时翻面结算（符文 [S]「机器」+ 胜利区）。已接线：受控剧情资产身份（controlledAsset:true）；「离场放一边」由章节 behavior.assetLeftPlay（引擎既有 assetLeftPlay 读点）撤销默认弃牌去向并记入章节放一边区；「受到 1+ 伤害后自伤 1」为 forced 描述子 trigger 'harmDealt'（引擎既有伤害窗口，context damage）+ api.damageControlledAsset(self, 1)；「控制它结束游戏时翻面」在 behavior.resolution 结局结算时若任一调查员控制则自动翻面（符文 [S] + 胜利区）。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11581 古代遗物：controlledAsset 身份；离场由章节钩子放一边场外",
+        "P7 theApiary 11581 古代遗物：你受到 1 点或更多伤害后，对它造成 1 点伤害",
+        "P7 theApiary 11581 古代遗物：控制它结束游戏时翻面（符文 S + 胜利区）"
+      ]
+    },
+    {
+      "code": "11581b",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11581b.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "data-type（资产背面故事）：记录符文 [S]「机器」并把本卡加入胜利区。行为在 behavior.flipAncientRelic。",
+      "evidence": [
+        "P7 theApiary 11581 古代遗物：controlledAsset 身份；离场由章节钩子放一边场外",
+        "P7 theApiary 剧情资产与符文：古代遗物 → S，隐藏秘库 → U，符文去重"
+      ]
+    },
+    {
+      "code": "11582",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11582.js",
+      "kind": "storyAsset",
+      "implemented": true,
+      "approximation": false,
+      "note": "印刷：[fast] 横置：与你交战的每名敌人解除交战；直到你的下个回合开始，你不能移动，且不能对敌人造成伤害或与敌人交战。符文 j/m/s/c/b 集齐后 [fast] 受到 1 点直接恐惧并横置：对你所在地点一名敌人造成 2 点伤害。已接线：两个 [fast] 走 controlledAsset:true 的 free 能力声明（legalMoves + executeDescriptor；解除交战走 api.disengageEnemy、伤害走 api.damageEnemy、exhaust/直接恐惧走描述子 cost）；「直到下个回合开始不能移动/造成伤害/交战」由 api.addEffect({duration:'startOfNextTurn', controllerSeat, modifiers:[capability:move / capability:dealEnemyDamage / capability:engage]})（引擎既有 effect-state + capability 读点）接线；「符文 j/m/s/c/b 集齐后才可用第二条」由描述子 criteria 读 campaign.records.discoveredGlyphs 门槛；结局时仍被控制记录 grislyMask（behavior.controlledGrislyMask / resolution）。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11582 骇人“面具”：[fast] 解除交战 / 受 1 点直接恐惧并造成 2 点伤害（真实 legalMoves + 结算）",
+        "P7 theApiary 11582 骇人“面具”：直到下个回合开始不能移动/造成伤害/交战（api.addEffect）+ 字形门槛",
+        "P7 theApiary 骇人「面具」：仍被控制时结局记录 grislyMask"
+      ]
+    },
+    {
+      "code": "11583",
+      "file": "src/cards/encounter-entries/theDrownedCity/theApiary/11583.js",
+      "kind": "treachery",
+      "implemented": true,
+      "approximation": false,
+      "note": "弱点（×4）：显现放入你的威胁区；强制 - 一名敌人与你交战后：在寄生变形上放置 1 个毁灭标记；[action][action]：弃掉寄生变形。已接线：threatEffect.discardCost = { action: 2 }（引擎既有读点：moves.js / actions-extra.js 的弃掉威胁行动）；强制触发走章节 behavior.enemyEngaged（引擎既有 scenarioBehavior.enemyEngaged 钩子，enemies.js#engageEnemy；该窗口不打开描述子能力窗口）→ api.placeDoomOnCard(本卡, 1)。显现进入威胁区由抽弱点/战役授予流程处理（本条目为弱点数据，不含显现检定）。全部子句已接线。",
+      "evidence": [
+        "P7 theApiary 11583 寄生变形：敌人交战后在其上放 1 毁灭；[action][action] 弃掉本卡",
+        "P7 theApiary 单卡条目：34 个文件、code = 文件名、身份真实且注册唯一 / 显现接线"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 34,
+    "implemented": 34,
+    "approximation": 0,
+    "notImplemented": 0,
+    "evidenceMissing": 0
+  }
+}

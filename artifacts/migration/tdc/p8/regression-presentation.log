@@ -1,0 +1,18 @@
+{
+ "mode": "check",
+ "catalogCards": 5930,
+ "resolvedDescriptors": 5930,
+ "unresolved": 0,
+ "localizedFrontCandidates": 5211,
+ "cardsWithBackArt": 2592,
+ "genericBacks": {
+  "encounter": 1635,
+  "player": 1703
+ },
+ "localizedArtEntries": 6493,
+ "localImagesCopied": 0,
+ "remoteManifestEntries": 30895,
+ "referenceLocalMediaFiles": 230,
+ "presentationVersion": "eeab727b50fd61a8280f59dbfff2bb11d8e42a0fe57e3488ecf94ffc67d94043",
+ "drift": []
+}
