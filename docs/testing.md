@@ -79,9 +79,17 @@ node tools/audit-p6.mjs --write                  # P6 行为差异账本
 node tools/audit-dunwich-acceptance.mjs --write  # 敦威治逐卡账本
 node tools/audit-carcosa-all-cards.mjs --write   # 卡尔克萨逐卡账本
 node tools/audit-carcosa-scenarios.mjs --write   # 卡尔克萨逐章账本
+node tools/audit-card-unit.mjs --all --write     # 逐单元验收账本（游戏仓库 docs/test/ACCEPTANCE-ORDER.md）
 node tools/import-cards.mjs --write              # src/cards/cards-data.js、audit/catalog-report.json
 node tools/build-presentation.mjs --write        # 展示资源报告里的资源版本
 ```
+
+`tools/audit-card-unit.mjs` 是 2026-11-24 建立的通用逐卡验收生成器：单元配置在
+`tools/acceptance-units/<id>.mjs`（范围、测试文件、证据标题、失败清单、输出路径），`--all` 逐个复算
+`audit/<unit>-acceptance.json` 与 `src/cards/<unit>-acceptance.js`；通过（`verified`）的卡号再由
+`src/cards/acceptance-registry.js` 接进 `import-cards.mjs` 的目录状态。验收顺序、五维口径（实现 /
+原语 / 交互 / 证据 / 合规）与进度表见游戏仓库 `docs/test/ACCEPTANCE-ORDER.md`，未通过单元的报告也在
+`games/arkhamhorror/docs/test/`。
 
 `--write` 不是改哈希糊过去：逐卡账本会**先重跑证据用例**，任何一条不是 `pass` 都直接退出、不写盘。
 
