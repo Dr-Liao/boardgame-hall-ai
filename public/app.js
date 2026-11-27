@@ -165,6 +165,7 @@ async function api(method, pathname, body) {
       '/debug': 'debug',
       // P1：自动跳过偏好同步（Mod 在开关变化/进局/重连时调用；与 move 走同一联机命令通道）。
       '/prefs': 'prefs',
+      '/card-view': 'cardView',
     }
     if (method === 'POST' && actions[pathname]) return onlineUi.command(actions[pathname], body)
     if (pathname.startsWith('/notes/') || pathname.startsWith('/session/')) throw new Error(t('error.hostManaged'))
@@ -218,6 +219,7 @@ async function rawApi(method, pathname, body) {
     method,
     headers: { ...(requestBody !== undefined ? { 'content-type': 'application/json' } : {}), ...(onlineRequest ? { 'x-boardgame-online': '1' } : {}) },
     body: requestBody !== undefined ? JSON.stringify(requestBody) : undefined,
+    ...((pathname === '/card-view' && body?.viewing === false) || body?.body?.cardView?.viewing === false ? { keepalive: true } : {}),
   })
   let data, responseText = null
   try {

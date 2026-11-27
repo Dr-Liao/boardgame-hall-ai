@@ -250,19 +250,21 @@ export function createOnlineUI({ h, state, render, renderChrome = render, reques
     let transport = 'relay'
     try {
       // P1.2：move / chat / prefs（轻量偏好同步）声明只要摘要响应，省掉命令后的整份 status 刷新。
-      const slim = action === 'move' || action === 'chat' || action === 'prefs'
-      const payload = { ...body, operationId: body.operationId || crypto.randomUUID(),
+      const slim = action === 'move' || action === 'chat' || action === 'prefs' || action === 'cardView'
+      // Use the existing lightweight presence channel so deployed relays can forward card views.
+      const wireAction = action === 'cardView' ? 'prefs' : action
+      const payload = { ...(action === 'cardView' ? { cardView: body } : body), operationId: body.operationId || crypto.randomUUID(),
         ...(slim ? { client: { ...(body.client || {}), slim: true } } : {}) }
       let result
-      if (p2p.direct() && ['move', 'chat', 'prefs'].includes(action)) {
+      if (p2p.direct() && ['move', 'chat', 'prefs'].includes(wireAction)) {
         transport = 'direct'
-        try { result = await p2p.command(action, payload) }
+        try { result = await p2p.command(wireAction, payload) }
         catch (error) {
           transport = 'relay'
           if (!error.transport) throw error
-          result = await request('POST', '/online/command', { action, body: payload })
+          result = await request('POST', '/online/command', { action: wireAction, body: payload })
         }
-      } else result = await request('POST', '/online/command', { action, body: payload })
+      } else result = await request('POST', '/online/command', { action: wireAction, body: payload })
       // 直连命令的总耗时由 p2p.command 记录（它还包含等待本地 revision 的轮询），这里只记中转路径，避免一次操作两条记录。
       if (perf && transport === 'relay') perf.recordCommand({ action, transport, ms: performance.now() - perfStarted })
       // P2.2：AI 回合在后台继续（aiPending）时，命令响应会先回来；这里立刻把「忙碌 + AI 思考中」
